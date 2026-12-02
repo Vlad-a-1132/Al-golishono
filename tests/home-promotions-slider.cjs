@@ -118,6 +118,8 @@ async function check(engine, options) {
     await page.clock.runFor(9000);
     assert.equal(await selected(), 'pediatrics', 'Hover stops autoplay');
     await select(3);
+    // WebKit does not necessarily focus a button on pointer click.
+    await slider.getByRole('button', { name: 'Слайд 4', exact: true }).focus();
     await page.mouse.move(1, 200);
     await page.clock.runFor(9000);
     assert.equal(await selected(), 'laser', 'Keyboard focus stops autoplay');
