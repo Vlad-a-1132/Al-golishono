@@ -118,11 +118,23 @@ async function check(engine, options) {
     await page.clock.runFor(9000);
     assert.equal(await selected(), 'pediatrics', 'Hover stops autoplay');
     await select(3);
-    // WebKit does not necessarily focus a button on pointer click.
-    await slider.getByRole('button', { name: 'Слайд 4', exact: true }).focus();
     await page.mouse.move(1, 200);
+    await page.waitForFunction(() => document.querySelector('[aria-label="Акции медицинского центра"]').dataset.autoplay === 'playing');
+    await page.clock.runFor(8100);
+    await page.waitForFunction(() => document.querySelector('.home-slider article').dataset.promotion === 'infusions');
+    assert.equal(await selected(), 'infusions', 'A mouse click must not leave autoplay permanently paused');
+    await select(3);
+    await slider.getByRole('button', { name: 'Слайд 4', exact: true }).focus();
+    await page.keyboard.press('Tab');
+    await page.mouse.move(1, 200);
+    await page.waitForFunction(() => document.querySelector('[aria-label="Акции медицинского центра"]').dataset.autoplay === 'paused');
     await page.clock.runFor(9000);
     assert.equal(await selected(), 'laser', 'Keyboard focus stops autoplay');
+    await slider.getByRole('button', { name: 'Слайд 5', exact: true }).dispatchEvent('pointerdown', { pointerType: 'touch' });
+    await page.waitForFunction(() => document.querySelector('[aria-label="Акции медицинского центра"]').dataset.autoplay === 'playing');
+    await page.clock.runFor(8100);
+    await page.waitForFunction(() => document.querySelector('.home-slider article').dataset.promotion === 'infusions');
+    assert.equal(await selected(), 'infusions', 'Touch interaction releases the keyboard pause');
     await leave();
     await page.evaluate(() => {
       document.documentElement.style.scrollBehavior = 'auto';

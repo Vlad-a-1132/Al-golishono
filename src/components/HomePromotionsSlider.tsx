@@ -66,7 +66,9 @@ export default function HomePromotionsSlider() {
     data-autoplay={autoPaused ? 'paused' : 'playing'}
     role="region" aria-roledescription="карусель" aria-label="Акции медицинского центра"
     onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
-    onFocusCapture={() => setFocused(true)} onBlurCapture={event => {
+    onPointerDownCapture={() => setFocused(false)}
+    onKeyDownCapture={event => { if (!event.altKey && !event.ctrlKey && !event.metaKey) setFocused(true); }}
+    onFocusCapture={event => setFocused(event.target.matches(':focus-visible'))} onBlurCapture={event => {
       if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
     }}>
     <div className={styles.viewport}>
