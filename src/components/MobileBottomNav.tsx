@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function MobileBottomNav() {
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40">
+    <nav aria-label="Быстрая навигация" className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-[45] pb-[env(safe-area-inset-bottom)] bg-white">
       <div className="relative">
         {/* Decorative top accent line */}
         <div className="absolute -top-1 left-6 right-6 h-1 bg-emerald-600 rounded-full opacity-80" />

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: 'Альтамед Голицыно',
     images: [
       {
-        url: '/images/yslugi/rehabilitation.webp',
+        url: '/images/yslugi/massaj.webp',
         width: 1200,
         height: 630,
         alt: 'Реабилитация в Голицыно - Альтамед Голицыно',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Реабилитация в Голицыно - Физиотерапия, массаж, психология, остеопатия | Альтамед Голицыно',
     description: 'Реабилитация в Голицыно - комплексное восстановление здоровья с использованием физиотерапии, массажа, психологии, остеопатии, ударно-волновой терапии, биорезонанса. Индивидуальные программы.',
-    images: ['/images/yslugi/rehabilitation.webp'],
+    images: ['/images/yslugi/massaj.webp'],
   },
   alternates: {
     canonical: 'https://altamed-s.ru/rehabilitation',

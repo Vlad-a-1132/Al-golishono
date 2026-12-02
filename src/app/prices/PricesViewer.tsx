@@ -109,11 +109,11 @@ async function fetchPricesData<T>(url: string): Promise<{
 
 function ServiceRow({ service }: { service: PriceTreeService }) {
   return (
-    <div className="grid grid-cols-[100px_1fr_100px] gap-2 border-b border-[#f0f0f0] px-2 py-1.5 text-[13px] last:border-b-0">
-      <span className="font-mono text-xs text-[#666]">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-2 border-b border-[#f0f0f0] px-2 py-2 text-[13px] last:border-b-0 sm:grid-cols-[100px_minmax(0,1fr)_100px]">
+      <span className="col-span-2 min-w-0 break-words font-mono text-xs text-[#666] sm:col-span-1">
         {service.serviceCode ?? ""}
       </span>
-      <span>{service.serviceName}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{service.serviceName}</span>
       <span className="whitespace-nowrap text-right font-semibold text-[#117a65]">
         {fmtPrice(service.actualPrice)}
       </span>
@@ -136,22 +136,23 @@ function CategoryNode({
   const arrow = !hasKids ? "·" : isOpen ? "▼" : "▶";
 
   return (
-    <div className="mb-1.5 rounded-md border border-[#e0e0e0] bg-white">
+    <div className="mb-1.5 min-w-0 rounded-md border border-[#e0e0e0] bg-white">
       <button
         type="button"
-        className="flex w-full cursor-pointer items-center gap-2 px-3 py-2.5 text-left font-semibold hover:bg-[#f0f4f8]"
+        className="flex w-full min-w-0 cursor-pointer items-start gap-2 px-2 py-2.5 text-left font-semibold hover:bg-[#f0f4f8] sm:px-3"
+        aria-expanded={hasKids ? isOpen : undefined}
         onClick={() => hasKids && onToggle(node.categoryId)}
       >
-        <span className="w-4 text-[#1a5276]">{arrow}</span>
-        <span>{node.categoryName}</span>
+        <span aria-hidden="true" className="w-4 shrink-0 text-[#1a5276]">{arrow}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere]">{node.categoryName}</span>
       </button>
       {isOpen && (
-        <div className="px-3 pb-3">
+        <div className="min-w-0 px-1 pb-3 sm:px-3">
           {(node.services || []).map((s) => (
             <ServiceRow key={s.serviceId} service={s} />
           ))}
           {node.children && node.children.length > 0 && (
-            <div className="ml-4 border-l-2 border-[#dde4ea] pl-3">
+            <div className="ml-1 min-w-0 border-l-2 border-[#dde4ea] pl-1 sm:ml-4 sm:pl-3">
               {node.children.map((child) => (
                 <CategoryNode
                   key={child.categoryId}
@@ -346,8 +347,8 @@ export default function PricesViewer({
           {filteredServices.length === 0 ? (
             <p className="py-6">Ничего не найдено</p>
           ) : (
-            <div className="overflow-hidden rounded-lg bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
-              <table className="w-full border-collapse text-[13px]">
+            <div role="region" aria-label="Список услуг и цен" tabIndex={0} className="overflow-x-auto rounded-lg bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+              <table className="w-full min-w-[700px] border-collapse text-[13px]">
                 <thead>
                   <tr>
                     <th className="sticky top-0 bg-[#1a5276] px-3 py-2.5 text-left text-white">

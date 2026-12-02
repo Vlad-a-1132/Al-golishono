@@ -36,10 +36,10 @@ export default function DoctorPageFullContent({
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className="doctor-overview flex flex-col xl:flex-row gap-6">
         {/* Left Section - Doctor Profile */}
-        <div className="flex-1 bg-white rounded-2xl shadow-lg p-6">
-          <div className="flex flex-col md:flex-row gap-6">
+        <div className="min-w-0 flex-1 bg-white rounded-2xl shadow-lg p-4 sm:p-6">
+          <div className="doctor-profile flex flex-col md:flex-row gap-6">
             {/* Doctor Photo */}
             {doctor.photo ? (
               <div className="flex-shrink-0 flex justify-center md:justify-start">
@@ -55,8 +55,8 @@ export default function DoctorPageFullContent({
             ) : null}
 
             {/* Doctor Info */}
-            <div className="flex-1">
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2 [overflow-wrap:anywhere]">
                 {currentSpecialization} {doctor.name} в Голицыно
               </h1>
               <div className="inline-block bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-sm font-medium mb-3">
@@ -79,7 +79,7 @@ export default function DoctorPageFullContent({
         </div>
 
         {/* Right Section - Schedule or Addresses */}
-        <div className="lg:w-96 bg-gray-100 rounded-2xl p-6">
+        <div className="doctor-schedule w-full min-w-0 bg-gray-100 rounded-2xl p-4 sm:p-6 xl:w-96 xl:shrink-0">
           {hasSchedule ? (
             <>
               <h2 className="text-xl font-bold text-gray-900 mb-4">
@@ -88,7 +88,7 @@ export default function DoctorPageFullContent({
               <div className="bg-white rounded-xl p-4">
                 <div className="space-y-2">
                   {schedule.Monday && (
-                    <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-gray-100">
                       <span className="text-gray-700 font-medium">Понедельник</span>
                       <span className="text-emerald-700 font-semibold">
                         {schedule.Monday.start} - {schedule.Monday.end}
@@ -96,7 +96,7 @@ export default function DoctorPageFullContent({
                     </div>
                   )}
                   {schedule.Tuesday && (
-                    <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-gray-100">
                       <span className="text-gray-700 font-medium">Вторник</span>
                       <span className="text-emerald-700 font-semibold">
                         {schedule.Tuesday.start} - {schedule.Tuesday.end}
@@ -104,7 +104,7 @@ export default function DoctorPageFullContent({
                     </div>
                   )}
                   {schedule.Wednesday && (
-                    <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-gray-100">
                       <span className="text-gray-700 font-medium">Среда</span>
                       <span className="text-emerald-700 font-semibold">
                         {schedule.Wednesday.start} - {schedule.Wednesday.end}
@@ -112,7 +112,7 @@ export default function DoctorPageFullContent({
                     </div>
                   )}
                   {schedule.Thursday && (
-                    <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-gray-100">
                       <span className="text-gray-700 font-medium">Четверг</span>
                       <span className="text-emerald-700 font-semibold">
                         {schedule.Thursday.start} - {schedule.Thursday.end}
@@ -120,7 +120,7 @@ export default function DoctorPageFullContent({
                     </div>
                   )}
                   {schedule.Friday && (
-                    <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-gray-100">
                       <span className="text-gray-700 font-medium">Пятница</span>
                       <span className="text-emerald-700 font-semibold">
                         {schedule.Friday.start} - {schedule.Friday.end}
@@ -128,7 +128,7 @@ export default function DoctorPageFullContent({
                     </div>
                   )}
                   {schedule.Saturday && (
-                    <div className="flex items-center justify-between py-2 border-b border-gray-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-gray-100">
                       <span className="text-gray-700 font-medium">Суббота</span>
                       <span className="text-emerald-700 font-semibold">
                         {schedule.Saturday.start} - {schedule.Saturday.end}
@@ -136,7 +136,7 @@ export default function DoctorPageFullContent({
                     </div>
                   )}
                   {schedule.Sunday && (
-                    <div className="flex items-center justify-between py-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-2">
                       <span className="text-gray-700 font-medium">Воскресенье</span>
                       <span className="text-emerald-700 font-semibold">
                         {schedule.Sunday.start} - {schedule.Sunday.end}
@@ -425,12 +425,12 @@ export default function DoctorPageFullContent({
             </p>
             <ol className="list-decimal list-inside space-y-2 text-gray-700">
               <li>Откройте страницу нашей клиники в Яндекс.Картах</li>
-              <li>Нажмите на кнопку "Оставить отзыв" (см. скриншот ниже)</li>
+              <li>Нажмите на кнопку &quot;Оставить отзыв&quot; (см. скриншот ниже)</li>
               <li>Оцените нашу работу и напишите Ваш отзыв</li>
               <li className="font-medium text-emerald-700">
                 <strong>Это очень важно:</strong> укажите ФИО врача, дату приема и услугу, которую Вы получили. Мы будем очень благодарны за такую подробность!
               </li>
-              <li>Нажмите "Опубликовать"</li>
+              <li>Нажмите &quot;Опубликовать&quot;</li>
             </ol>
           </div>
 
@@ -445,7 +445,7 @@ export default function DoctorPageFullContent({
               />
             </div>
             <p className="text-sm text-gray-500 text-center mt-2">
-              Нажмите на кнопку "Оставить отзыв" (выделена на скриншоте)
+              Нажмите на кнопку &quot;Оставить отзыв&quot; (выделена на скриншоте)
             </p>
           </div>
           

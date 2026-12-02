@@ -240,18 +240,18 @@ export default function EndoscopyPage() {
                         <div className="flex justify-between items-start mb-2">
                           <span className="text-xs text-gray-500 font-mono">{service.code}</span>
                         </div>
-                        <div className="flex justify-between items-start">
-                          <div className="flex-1 pr-2">
-                            <h4 className="font-medium text-gray-900 text-sm leading-tight mb-2">
+                        <div className="flex flex-col items-start gap-3">
+                          <div className="min-w-0 w-full">
+                            <h4 className="font-medium text-gray-900 text-sm leading-tight mb-2 [overflow-wrap:anywhere]">
                               {service.name}
                             </h4>
                             <div className="text-[#6B8190] font-semibold text-lg">
-                              {service.price.toLocaleString()} ₽
+                              {service.price.toLocaleString('ru-RU')} ₽
                             </div>
                           </div>
                           <Link 
                             href="https://reg.altamed-golitsino.ru/" target="_blank" rel="noopener noreferrer"
-                            className="ml-3 bg-[#6B8190] text-white px-3 py-1 rounded-md text-sm hover:bg-[#5a6f7a] transition-colors duration-300 flex-shrink-0 whitespace-nowrap"
+                            className="inline-flex min-h-11 items-center bg-[#6B8190] text-white px-3 py-2 rounded-md text-sm hover:bg-[#5a6f7a] transition-colors duration-300"
                           >
                             Записаться
                           </Link>

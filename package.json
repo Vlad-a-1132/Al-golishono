@@ -6,13 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:responsive": "node tests/responsive-regression.cjs"
   },
   "dependencies": {
     "autoprefixer": "^10.4.14",
     "framer-motion": "^12.34.5",
     "html2canvas": "^1.4.1",
     "jspdf": "^3.0.3",
+    "lucide-react": "1.85.0",
     "next": "14.2.5",
     "nodemailer": "^7.0.10",
     "postcss": "^8",

@@ -6,6 +6,7 @@ import Header from './Header'
 import Footer from './Footer'
 import MobileBottomNav from './MobileBottomNav'
 import CallbackModal from './CallbackModal'
+import Snowfall from './Snowfall'
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -17,6 +18,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   return (
     <AccessibilityProvider>
+      <Snowfall />
       <Header />
       <main className="flex-grow">{children}</main>
       {/* Spacer for mobile bottom nav */}

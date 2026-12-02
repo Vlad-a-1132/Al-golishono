@@ -34,7 +34,7 @@ export default function RehabilitationPage() {
       id: 'shockwave-therapy',
       title: 'Ударно-волновая терапия',
       description: 'Лечение заболеваний суставов и позвоночника ударными волнами',
-      image: '/images/yslugi/shockwave.webp',
+      image: '/images/yslugi/yrolog.webp',
       link: '/services/shockwave-therapy'
     },
     {
@@ -137,7 +137,7 @@ export default function RehabilitationPage() {
               <div className="h-[220px] bg-gradient-to-br from-purple-500 to-purple-600 relative overflow-hidden">
                 <div className="w-full h-full relative">
                   <img
-                    src="/images/yslugi/rehabilitation.webp"
+                    src="/images/yslugi/massaj.webp"
                     alt="Реабилитация в Альтамед Голицыно"
                     className="w-full h-full object-cover"
                     onError={(e) => {
@@ -162,7 +162,7 @@ export default function RehabilitationPage() {
             <div className="hidden md:block h-[445px] bg-gradient-to-br from-purple-500 to-purple-600 relative overflow-hidden rounded-[20px] shadow-lg">
               <div className="w-full h-full relative">
                 <img
-                  src="/images/yslugi/rehabilitation.webp"
+                  src="/images/yslugi/massaj.webp"
                   alt="Реабилитация в Альтамед Голицыно"
                   className="w-full h-full object-cover"
                   onError={(e) => {

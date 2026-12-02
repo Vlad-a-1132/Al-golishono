@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       <main className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           {/* Breadcrumbs */}
-          <nav className="mb-8">
+          <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex items-center space-x-2 text-sm text-gray-500">
               <li><Link href="/" className="hover:text-emerald-600">Главная</Link></li>
               <li>/</li>
@@ -113,7 +113,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
             </div>
             
             <div className="p-8">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm">
                   {article.category}
                 </span>
@@ -147,4 +147,4 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       </main>
     </div>
   );
-} 
+}

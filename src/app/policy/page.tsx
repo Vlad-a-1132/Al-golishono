@@ -20,7 +20,7 @@ export default function PolicyPage() {
 
       <section className="py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 [overflow-wrap:anywhere]">
             Политика конфиденциальности
           </h1>
           <p className="text-xl font-semibold text-gray-800 mb-8">ПОЛИТИКА в отношении обработки персональных данных</p>

@@ -330,9 +330,9 @@ export default function SurdologyPage() {
                           key={serviceIndex}
                           className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow duration-300"
                         >
-                          <div className="flex justify-between items-start">
-                            <div className="flex-1">
-                              <h4 className="font-medium text-gray-900 text-sm leading-tight mb-2">
+                          <div className="flex flex-col items-start gap-3">
+                            <div className="min-w-0 w-full">
+                              <h4 className="font-medium text-gray-900 text-sm leading-tight mb-2 [overflow-wrap:anywhere]">
                                 {service.name}
                               </h4>
                               <div className="text-emerald-600 font-semibold text-lg">
@@ -343,7 +343,7 @@ export default function SurdologyPage() {
                           href="https://reg.altamed-golitsino.ru/" 
                           target="_blank"
                           rel="noopener noreferrer"
-                              className="ml-3 bg-emerald-600 text-white px-3 py-1 rounded-md text-sm hover:bg-emerald-700 transition-colors duration-300 flex-shrink-0"
+                              className="inline-flex min-h-11 items-center bg-emerald-600 text-white px-3 py-2 rounded-md text-sm hover:bg-emerald-700 transition-colors duration-300"
                             >
                               Записаться
                             </Link>

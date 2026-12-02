@@ -196,7 +196,7 @@ export default function DiagnosticsPage() {
               <div className="h-[220px] bg-gradient-to-br from-blue-500 to-blue-600 relative overflow-hidden">
                 <div className="w-full h-full relative">
                   <img
-                    src="/images/img diagnostika/diagnostics.webp"
+                    src="/images/yslugi/Hardware diagnostics.webp"
                     alt="Диагностика в Альтамед Голицыно"
                     className="w-full h-full object-cover"
                     onError={(e) => {
@@ -221,7 +221,7 @@ export default function DiagnosticsPage() {
             <div className="hidden md:block h-[445px] bg-gradient-to-br from-blue-500 to-blue-600 relative overflow-hidden rounded-[20px] shadow-lg">
               <div className="w-full h-full relative">
                 <img
-                  src="/images/img diagnostika/diagnostics.webp"
+                  src="/images/yslugi/Hardware diagnostics.webp"
                   alt="Диагностика в Альтамед Голицыно"
                   className="w-full h-full object-cover"
                   onError={(e) => {

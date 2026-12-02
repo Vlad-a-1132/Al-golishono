@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: 'Альтамед Голицыно',
     images: [
       {
-        url: '/images/img diagnostika/diagnostics.webp',
+        url: '/images/yslugi/Hardware diagnostics.webp',
         width: 1200,
         height: 630,
         alt: 'Диагностика в Голицыно - Альтамед Голицыно',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Диагностика в Голицыно - УЗИ, эндоскопия, анализы | Альтамед Голицыно',
     description: 'Диагностика в Голицыно - полный спектр диагностических исследований: УЗИ, рентген, эндоскопия, лабораторные анализы. Современное оборудование экспертного класса.',
-    images: ['/images/img diagnostika/diagnostics.webp'],
+    images: ['/images/yslugi/Hardware diagnostics.webp'],
   },
   alternates: {
     canonical: 'https://altamed-s.ru/diagnostics',

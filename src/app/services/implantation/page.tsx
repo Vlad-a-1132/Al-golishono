@@ -392,7 +392,7 @@ export default function ImplantationPage() {
         </div>
       </section>
 
-      <section className="py-12 bg-white">
+      <section id="prices" className="scroll-mt-24 py-12 bg-white">
         <div className="mx-auto px-4" style={{ maxWidth: "83rem" }}>
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Цены на имплантацию зубов в Голицыно</h2>
           <p className="text-gray-700 mb-6 leading-relaxed">

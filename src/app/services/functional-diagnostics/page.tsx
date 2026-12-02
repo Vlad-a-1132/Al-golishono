@@ -110,11 +110,11 @@ export default function FunctionalDiagnosticsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {benefits.slice(0, 3).map((b, i) => (
               <div key={i} className="flex gap-4 items-start">
-                <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xl font-bold">
+                <div className="w-12 h-12 shrink-0 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xl font-bold">
                   {i + 1}
                 </div>
-                <div>
-                  <div className="font-semibold mb-1">{b.title}</div>
+                <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  <div className="min-w-0 font-semibold mb-1 [overflow-wrap:anywhere]">{b.title}</div>
                   <div className="text-gray-700 text-sm md:text-base">{b.text}</div>
                 </div>
               </div>
@@ -122,11 +122,11 @@ export default function FunctionalDiagnosticsPage() {
           </div>
           <div className="mt-6">
             <div className="flex gap-4 items-start">
-              <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xl font-bold">
+              <div className="w-12 h-12 shrink-0 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xl font-bold">
                 4
               </div>
-              <div>
-                <div className="font-semibold mb-1">{benefits[3].title}</div>
+              <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                <div className="min-w-0 font-semibold mb-1 [overflow-wrap:anywhere]">{benefits[3].title}</div>
                 <div className="text-gray-700 text-sm md:text-base">{benefits[3].text}</div>
               </div>
             </div>

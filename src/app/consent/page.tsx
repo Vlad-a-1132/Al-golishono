@@ -40,7 +40,7 @@ export default function ConsentPage() {
             </a>
           </div>
 
-          <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6">
+          <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed space-y-6 [overflow-wrap:anywhere]">
             <p className="text-sm text-gray-500 uppercase tracking-wide">Приложение № 2 к Оферте о заключении Договора об оказании ООО «Альтамед-Голицыно» амбулаторно-поликлинической медицинской помощи от «___» ____________ 20__ г.</p>
 
             <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">СОГЛАСИЕ на обработку персональных данных</h2>

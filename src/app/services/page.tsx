@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import AppointmentForm from '@/components/AppointmentForm';
 import DentalPromoBanner from '@/components/DentalPromoBanner';
+import winter from '@/components/winter/WinterTheme.module.css';
 
 export default function ServicesPage() {
   
@@ -656,12 +657,12 @@ export default function ServicesPage() {
   );
 
   return (
-    <div className="flex flex-col min-h-full bg-white overflow-x-hidden">
+    <div className={`${winter.page} flex flex-col min-h-full bg-white overflow-x-hidden`}>
       {/* Первый контейнер услуг */}
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <DentalPromoBanner />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 justify-items-center mt-8">
+          <div className={`${winter.serviceTiles} service-catalog-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 justify-items-center mt-8`}>
             {firstContainerData.map((service) => (
               service.id === 'gastroenterology' ? (
                 <Link key={service.id} href="/services/gastroenterolog-golitsino" className="bg-[#F6F8F7] rounded-[20px] hover:shadow-lg border border-gray-200 transition-all duration-300 cursor-pointer group flex items-center justify-between h-[80px] md:h-[100px] w-full max-w-[296.5px] p-0 overflow-hidden">
@@ -1027,9 +1028,9 @@ export default function ServicesPage() {
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
             Акции
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div className={`${winter.promoGrid} service-promo-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6`}>
             {/* Имплантация зубов */}
-            <Link href="/promo/promo-3" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group h-[300px] md:h-[377.22px] flex flex-col">
+            <Link href="/promo/promo-3" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group min-h-[300px] md:min-h-[377px] flex flex-col">
               <div className="h-[200px] md:h-[259.22px] relative flex-shrink-0">
                 <img 
                   src="/images/yslugi/implant.webp" 
@@ -1037,7 +1038,7 @@ export default function ServicesPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="h-[100px] md:h-[118px] bg-emerald-500 flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
+              <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-emerald-500 flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Имплантация зубов</h3>
                   <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">Скидка 30% — цена: 41160 ₽ (было 58800 ₽)</p>
@@ -1054,7 +1055,7 @@ export default function ServicesPage() {
             </Link>
 
             {/* Скидки для пенсионеров */}
-            <Link href="/promo/promo-7" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group h-[300px] md:h-[377.22px] flex flex-col">
+            <Link href="/promo/promo-7" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group min-h-[300px] md:min-h-[377px] flex flex-col">
               <div className="h-[200px] md:h-[259.22px] relative flex-shrink-0">
                 <img 
                   src="/images/slides/2-pensia.webp" 
@@ -1062,7 +1063,7 @@ export default function ServicesPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="h-[100px] md:h-[118px] bg-[#c49a68] flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
+              <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-[#c49a68] flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Скидки для пенсионеров</h3>
                   <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">10% на приём врача, УЗИ, анализы</p>
@@ -1079,7 +1080,7 @@ export default function ServicesPage() {
             </Link>
 
             {/* Профессиональная гигиена полости рта */}
-            <Link href="/promo/promo-1" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group h-[300px] md:h-[377.22px] flex flex-col">
+            <Link href="/promo/promo-1" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group min-h-[300px] md:min-h-[377px] flex flex-col">
               <div className="h-[200px] md:h-[259.22px] relative flex-shrink-0">
                 <img 
                   src="/images/dentisrty/ff0799f0-79d9-49cb-b32a-bac2ce8b6d2e 1.webp" 
@@ -1087,7 +1088,7 @@ export default function ServicesPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="h-[100px] md:h-[118px] bg-[#69a0bd] flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
+              <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-[#69a0bd] flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Профессиональная гигиена полости рта</h3>
                   <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">Цена: 4600 ₽ (было 6600 ₽)</p>
@@ -1104,7 +1105,7 @@ export default function ServicesPage() {
             </Link>
 
             {/* Скидки на анализы */}
-            <Link href="/promo" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group h-[300px] md:h-[377.22px] flex flex-col">
+            <Link href="/promo" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group min-h-[300px] md:min-h-[377px] flex flex-col">
               <div className="h-[200px] md:h-[259.22px] relative flex-shrink-0">
                 <img 
                   src="/images/slides/3-analizy.webp" 
@@ -1112,7 +1113,7 @@ export default function ServicesPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="h-[100px] md:h-[118px] bg-orange-500 flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
+              <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-orange-500 flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Скидки на анализы</h3>
                   <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">Вт, пт — 20%, вс — 25%</p>
@@ -1177,7 +1178,7 @@ export default function ServicesPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-8">
             Стоматология
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 justify-items-center">
+          <div className="dentistry-service-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 justify-items-center">
             {dentistryData.map((service) => (
               service.id === 'dentistry-consultation' ? (
                 <Link
@@ -1654,7 +1655,7 @@ export default function ServicesPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-8">
             Реабилитация
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 justify-items-center">
+          <div className={`${winter.serviceTiles} service-catalog-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 justify-items-center`}>
             {rehabilitationData.map((service) => (
               service.id === 'carboxytherapy' ? (
                 <Link key={service.id} href="/services/carboxytherapy" className="bg-[#F6F8F7] rounded-[20px] hover:shadow-lg border border-gray-200 transition-all duration-300 cursor-pointer group flex items-center justify-between h-[80px] md:h-[100px] w-full max-w-[296.5px] p-0 overflow-hidden">
@@ -1782,7 +1783,7 @@ export default function ServicesPage() {
       {/* Второй контейнер услуг */}
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 justify-items-center">
+          <div className={`${winter.serviceTiles} service-catalog-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 justify-items-center`}>
             {secondContainerData.map((service) => (
               service.id === 'urolog-golitsino' ? (
                 <Link key={service.id} href="/services/urolog-golitsino" className="bg-[#F6F8F7] rounded-[20px] hover:shadow-lg border border-gray-200 transition-all duration-300 cursor-pointer group flex items-center justify-between h-[80px] md:h-[100px] w-full max-w-[296.5px] p-0 overflow-hidden">

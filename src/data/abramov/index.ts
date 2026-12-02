@@ -67,7 +67,6 @@ export function getAbramovBundle(): PageDataBundle {
     faq: faqGeneral,
     priceCta: { label: "Посмотреть полный прайс", href: "/services/implantation#prices" },
     reviewsSource: { url: reviewsAbramovSourceUrl, label: "ПроДокторов" },
-    directionPageBasePath: "/services/dentistry/implantology",
   };
 }
 

@@ -225,7 +225,7 @@ export default function DoctorsPage() {
       <section className="py-8 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {filteredDoctors.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="doctors-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {filteredDoctors.map((doctor) => (
                 <Link
                   key={doctor.id}
@@ -246,7 +246,7 @@ export default function DoctorsPage() {
                     ) : null}
                     <div className="flex-1 min-w-0">
                       {/* Name */}
-                      <h2 className="text-base font-bold text-gray-900 mb-2 leading-tight">{doctor.name}</h2>
+                      <h2 className="text-base font-bold text-gray-900 mb-2 leading-tight [overflow-wrap:anywhere]">{doctor.name}</h2>
                     </div>
                   </div>
 
@@ -261,7 +261,7 @@ export default function DoctorsPage() {
                         ))}
                       </div>
                     ) : (
-                      <span className="px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-700">
+                      <span className="inline-block max-w-full px-3 py-1 bg-gray-100 rounded-full text-xs text-gray-700 [overflow-wrap:anywhere]">
                         {doctor.specialization}
                       </span>
                     )}
@@ -292,4 +292,4 @@ export default function DoctorsPage() {
       </section>
     </div>
   );
-} 
+}

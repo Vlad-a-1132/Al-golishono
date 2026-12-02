@@ -391,14 +391,15 @@ export default function LabCalculatorPage() {
       {/* Search and results */}
       <section className="py-4">
         <div className="mx-auto px-4" style={{ maxWidth: "83rem" }}>
-          <div className="flex gap-3 items-stretch mb-4">
+          <div className="flex min-w-0 gap-2 items-stretch mb-4">
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Начните вводить название анализа"
-              className="flex-1 border rounded-full px-5 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              aria-label="Название анализа"
+              className="min-w-0 flex-1 border rounded-full px-3 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
-            <button className="px-6 py-3 rounded-full bg-emerald-500 text-white font-medium">Искать</button>
+            <button className="shrink-0 px-4 py-3 rounded-full bg-emerald-500 text-white font-medium">Искать</button>
           </div>
 
           {/* Mobile filters - horizontal scrollable */}
@@ -439,8 +440,8 @@ export default function LabCalculatorPage() {
           {/* Selected analyses summary - mobile version */}
           {Object.keys(selected).length > 0 && (
             <div className="lg:hidden mb-4 bg-pink-50 border border-pink-200 rounded-2xl p-4">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
                     <svg className="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -459,7 +460,7 @@ export default function LabCalculatorPage() {
                   Очистить
                 </button>
               </div>
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="text-gray-800">Стоимость выбранных анализов</span>
                 <span className="font-bold text-lg text-red-600">{total.toLocaleString('ru-RU')} руб.</span>
               </div>
@@ -474,8 +475,8 @@ export default function LabCalculatorPage() {
 
           {/* Desktop selected analyses summary */}
           {Object.keys(selected).length > 0 && (
-            <div className="hidden lg:flex mt-4 bg-pink-50 border border-pink-200 rounded-2xl p-4 items-center justify-between">
-              <div className="flex items-center gap-4">
+            <div className="hidden lg:flex flex-wrap gap-4 mt-4 bg-pink-50 border border-pink-200 rounded-2xl p-4 items-center justify-between">
+              <div className="flex flex-wrap items-center gap-4">
                 <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
                   <svg className="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -490,7 +491,7 @@ export default function LabCalculatorPage() {
                   <span className="font-bold text-lg text-red-600">{total.toLocaleString('ru-RU')} руб.</span>
                 </div>
               </div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 <button
                   onClick={clearSelected}
                   className="text-gray-600 hover:text-gray-800 underline flex items-center gap-1"
@@ -511,7 +512,7 @@ export default function LabCalculatorPage() {
           )}
 
           {/* Layout with sidebar and content */}
-          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-6">
             {/* Desktop Sidebar */}
             <aside className="hidden lg:block bg-gray-50 rounded-2xl p-6 sticky top-4">
               <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
@@ -553,7 +554,7 @@ export default function LabCalculatorPage() {
             </aside>
 
             {/* Content */}
-            <main>
+            <div className="min-w-0">
               {loading && <div className="text-gray-500">Загрузка прайса…</div>}
               
               {/* Search results */}
@@ -650,27 +651,27 @@ export default function LabCalculatorPage() {
                   </div>
                 </section>
               )}
-            </main>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Floating cart summary */}
       {Object.keys(selected).length > 0 && (
-        <div className="sticky bottom-0 bg-emerald-700 text-white p-4 z-20 shadow-lg">
-          <div className="max-w-7xl mx-auto flex justify-between items-center">
-            <span className="text-lg font-semibold">Выбрано анализов: {Object.keys(selected).length}</span>
-            <span className="text-xl font-bold">Итого: {total.toLocaleString('ru-RU')} руб.</span>
-            <div className="flex space-x-4">
+        <div className="sticky bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:bottom-0 bg-emerald-700 text-white p-4 z-20 shadow-lg">
+          <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
+            <span className="text-sm font-semibold">Выбрано анализов: {Object.keys(selected).length}</span>
+            <span className="text-base font-bold">Итого: {total.toLocaleString('ru-RU')} руб.</span>
+            <div className="flex w-full flex-wrap gap-2 sm:w-auto">
               <button
                 onClick={clearSelected}
-                className="bg-white text-emerald-700 px-5 py-2 rounded-full font-medium hover:bg-gray-100 transition-colors"
+                className="flex-1 bg-white text-emerald-700 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-100 transition-colors sm:flex-none"
               >
                 Очистить
               </button>
-              <button className="bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded-full font-medium transition-colors">
+              <Link href="https://reg.altamed-golitsino.ru/" target="_blank" rel="noopener noreferrer" className="flex-1 bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-full text-center text-sm font-medium transition-colors sm:flex-none">
                 Записаться на прием
-              </button>
+              </Link>
             </div>
           </div>
         </div>

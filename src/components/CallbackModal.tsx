@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState, FormEvent } from "react";
+import { useEffect, useRef, useState, FormEvent } from "react";
 import Image from "next/image";
 
 export default function CallbackModal() {
   const [isOpen, setIsOpen] = useState(false);
+  const dialog = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [website, setWebsite] = useState("");
@@ -16,6 +18,29 @@ export default function CallbackModal() {
     const timer = setTimeout(() => setIsOpen(true), 10000); // 10s after load
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButton.current?.focus({ preventScroll: true });
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setIsOpen(false); return; }
+      if (event.key !== 'Tab') return;
+      const controls = Array.from(dialog.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled):not([tabindex="-1"])') || []);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -73,14 +98,16 @@ export default function CallbackModal() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-3 md:p-6">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-3 md:p-6" onClick={event => { if (event.target === event.currentTarget) setIsOpen(false); }}>
       {/* Modal */}
-      <div className="relative w-full max-w-[680px] bg-white rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden">
+      <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby="callback-title" className="callback-dialog relative flex w-full max-w-[680px] flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
         {/* Close */}
         <button
+          ref={closeButton}
+          type="button"
           aria-label="Закрыть"
           onClick={() => setIsOpen(false)}
-          className="absolute right-3 top-3 md:right-4 md:top-4 w-8 h-8 md:w-10 md:h-10 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 grid place-items-center"
+          className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
         >
           <svg viewBox="0 0 24 24" className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" strokeWidth="2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -88,13 +115,13 @@ export default function CallbackModal() {
         </button>
 
         {/* Header line with logo imitation */}
-        <div className="flex items-center gap-3 md:gap-4 px-5 md:px-8 pt-5 md:pt-7">
+        <div className="flex shrink-0 items-center gap-3 px-5 pb-3 pt-5 pr-16 md:px-8 md:pr-20">
           <Image src="/images/icons/altamed-golicyno3.png" alt="Альтамед Голицыно" width={140} height={140} className="object-contain" />
         </div>
 
-        <div className="px-5 md:px-8 pb-6 md:pb-10">
-          <div className="mx-auto mt-5 md:mt-7 bg-emerald-50/60 rounded-3xl p-5 md:p-8 max-w-[580px]">
-            <h3 className="text-center text-xl md:text-2xl font-bold text-gray-900 leading-snug">
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-6 md:px-8 md:pb-10">
+          <div className="mx-auto mt-2 max-w-[580px] rounded-lg bg-emerald-50/60 p-4 md:p-8">
+            <h3 id="callback-title" className="text-center text-xl md:text-2xl font-bold text-gray-900 leading-snug">
               Заказать обратный звонок
               <br className="hidden md:block" /> для записи
             </h3>
@@ -124,27 +151,28 @@ export default function CallbackModal() {
               <input
                 type="text"
                 placeholder="Ваше имя"
+                aria-label="Ваше имя"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full h-11 md:h-12 rounded-full border border-emerald-100 bg-white px-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
               />
               <input
                 type="tel"
+                aria-label="Ваш номер телефона"
                 placeholder="Ваш номер телефона *"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
                 className="w-full h-11 md:h-12 rounded-full border border-emerald-100 bg-white px-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
               />
-              <label className="flex items-center gap-2 text-xs text-gray-600">
+              <label className="flex items-start gap-2 text-xs text-gray-600">
                 <input 
                   type="checkbox" 
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="rounded border-gray-300" 
+                  className="mt-0.5 shrink-0 rounded border-gray-300"
                 />
-                Я согласен(а), на обработку
-                <a className="underline" href="#">персональных данных</a>
+                <span>Я согласен(а) на обработку <a className="underline" href="/consent" target="_blank" rel="noopener noreferrer">персональных данных</a></span>
               </label>
               <button
                 type="submit"

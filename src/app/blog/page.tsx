@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { articles } from '@/data/static-data';
 
 export const metadata = {
   title: 'Блог - Медицинские статьи и новости | Медицинский центр Альтамед Голицыно',
@@ -29,57 +30,16 @@ export const metadata = {
   },
 };
 
-export default function BlogPage() {
-  const articles = [
-    {
-      id: 1,
-      title: 'Как укрепить иммунитет в осенне-зимний период',
-      excerpt: 'Практические советы и рекомендации по укреплению иммунной системы в сезон простуд и гриппа от наших специалистов.',
-      image: 'https://placehold.co/800x500/EAECFF/333?text=Статья+1',
-      date: '15 октября 2023',
-      author: 'Иванов И.И., терапевт',
-    },
-    {
-      id: 2,
-      title: 'Профилактика сердечно-сосудистых заболеваний',
-      excerpt: 'Кардиолог Петрова Е.С. рассказывает о факторах риска и профилактике заболеваний сердечно-сосудистой системы.',
-      image: 'https://placehold.co/800x500/EAECFF/333?text=Статья+2',
-      date: '2 ноября 2023',
-      author: 'Петрова Е.С., кардиолог',
-    },
-    {
-      id: 3,
-      title: 'Здоровый сон: как наладить режим и улучшить качество сна',
-      excerpt: 'Полноценный сон - ключевой фактор хорошего самочувствия и работоспособности. Наш невролог делится рекомендациями для здорового сна.',
-      image: 'https://placehold.co/800x500/EAECFF/333?text=Статья+3',
-      date: '20 ноября 2023',
-      author: 'Сидоров А.П., невролог',
-    },
-    {
-      id: 4,
-      title: 'Детское питание: основные принципы и распространенные ошибки',
-      excerpt: 'Педиатр Козлова М.Д. рассказывает о правильном питании детей разных возрастных групп и типичных ошибках родителей.',
-      image: 'https://placehold.co/800x500/EAECFF/333?text=Статья+4',
-      date: '5 декабря 2023',
-      author: 'Козлова М.Д., педиатр',
-    },
-    {
-      id: 5,
-      title: 'Весенняя аллергия: симптомы, профилактика и лечение',
-      excerpt: 'С приходом весны многие сталкиваются с сезонной аллергией. Как распознать симптомы и справиться с аллергической реакцией.',
-      image: 'https://placehold.co/800x500/EAECFF/333?text=Статья+5',
-      date: '10 марта 2024',
-      author: 'Морозова А.П., дерматолог',
-    },
-    {
-      id: 6,
-      title: 'Диспансеризация: что это и зачем она нужна',
-      excerpt: 'Рассказываем о важности регулярного медицинского обследования и о том, что входит в программу диспансеризации.',
-      image: 'https://placehold.co/800x500/EAECFF/333?text=Статья+6',
-      date: '25 января 2024',
-      author: 'Иванов И.И., терапевт',
-    },
-  ];
+const articleCategories = [
+  { slug: 'prevention', name: 'Профилактика' },
+  { slug: 'children', name: 'Детское здоровье' },
+  { slug: 'nutrition', name: 'Питание' },
+  { slug: 'seasonal', name: 'Сезонные заболевания' },
+];
+
+export default function BlogPage({ searchParams }: { searchParams?: { category?: string } }) {
+  const activeCategory = articleCategories.find(category => category.slug === searchParams?.category);
+  const visibleArticles = activeCategory ? articles.filter(article => article.category === activeCategory.name) : articles;
 
   return (
     <div className="flex flex-col min-h-full">
@@ -98,8 +58,10 @@ export default function BlogPage() {
       {/* Articles List */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {activeCategory && <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-bold">{activeCategory.name}</h2><Link href="/blog" className="text-emerald-700 underline">Все статьи</Link></div>}
+          {visibleArticles.length === 0 && <p className="py-8 text-gray-600">В этой категории пока нет опубликованных статей.</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {articles.map((article) => (
+            {visibleArticles.map((article) => (
               <div key={article.id} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition border border-gray-100">
                 <div className="relative h-48 w-full">
                   <Image 
@@ -110,7 +72,7 @@ export default function BlogPage() {
                   />
                 </div>
                 <div className="p-6">
-                  <div className="text-sm text-gray-500 mb-2">{article.date} | {article.author}</div>
+                  <div className="text-sm text-gray-500 mb-2"><time dateTime={article.date}>{new Date(article.date).toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' })}</time> | {article.author}</div>
                   <h2 className="text-xl font-semibold text-gray-900 mb-3">{article.title}</h2>
                   <p className="text-gray-600 mb-4">{article.excerpt}</p>
                   <Link href={`/blog/${article.id}`} className="text-blue-600 font-medium hover:text-blue-700 transition">
@@ -133,23 +95,13 @@ export default function BlogPage() {
             </p>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <Link href="/blog/category/prevention" className="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition text-center">
-              <h3 className="text-lg font-semibold text-gray-900">Профилактика</h3>
-              <p className="text-gray-600 text-sm">12 статей</p>
-            </Link>
-            <Link href="/blog/category/children" className="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition text-center">
-              <h3 className="text-lg font-semibold text-gray-900">Детское здоровье</h3>
-              <p className="text-gray-600 text-sm">8 статей</p>
-            </Link>
-            <Link href="/blog/category/nutrition" className="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition text-center">
-              <h3 className="text-lg font-semibold text-gray-900">Питание</h3>
-              <p className="text-gray-600 text-sm">10 статей</p>
-            </Link>
-            <Link href="/blog/category/seasonal" className="bg-white p-5 rounded-xl shadow-sm hover:shadow-md transition text-center">
-              <h3 className="text-lg font-semibold text-gray-900">Сезонные заболевания</h3>
-              <p className="text-gray-600 text-sm">6 статей</p>
-            </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {articleCategories.map(category => (
+              <Link key={category.slug} href={`/blog?category=${category.slug}`} className="bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition text-center">
+                <h3 className="text-lg font-semibold text-gray-900">{category.name}</h3>
+                <p className="text-gray-600 text-sm">Статей: {articles.filter(article => article.category === category.name).length}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -179,4 +131,4 @@ export default function BlogPage() {
       </section>
     </div>
   );
-} 
+}

@@ -308,24 +308,24 @@ export default function TerapevtGolitsinoClient({
             Услуги и цены
           </h2>
 
-          <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
-            <div>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <h3 className="mb-4 text-lg font-semibold text-gray-900">
                 Полный прайс
               </h3>
               <div className="overflow-hidden rounded-xl border border-gray-200">
-                <div className="grid grid-cols-[1fr_auto] bg-slate-100 px-4 py-3 text-sm font-semibold text-gray-800">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 bg-slate-100 px-4 py-3 text-sm font-semibold text-gray-800">
                   <span>Услуга</span>
                   <span>Цена</span>
                 </div>
                 {services.map((service, index) => (
                   <div
                     key={`row-${service.code}`}
-                    className={`grid grid-cols-[1fr_auto] gap-4 border-t border-gray-100 px-4 py-3 text-sm ${
+                    className={`grid grid-cols-[minmax(0,1fr)_auto] gap-3 border-t border-gray-100 px-4 py-3 text-sm ${
                       index % 2 === 0 ? "bg-white" : "bg-gray-50/80"
                     }`}
                   >
-                    <div>
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
                       <span className="mb-0.5 block font-mono text-xs text-gray-500">
                         {service.code}
                       </span>

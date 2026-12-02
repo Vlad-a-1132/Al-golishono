@@ -97,7 +97,8 @@ export const articles = [
     `,
     author: "Петров А.М.",
     date: "2024-01-15",
-    image: "/images/articles/cardiology.jpg",
+    excerpt: "Факторы риска и профилактика сердечно-сосудистых заболеваний.",
+    image: "/images/yslugi/Cardiology.webp",
     category: "Профилактика"
   },
   {
@@ -123,7 +124,8 @@ export const articles = [
     `,
     author: "Аскольская С.И.",
     date: "2024-01-10",
-    image: "/images/articles/nutrition.jpg",
+    excerpt: "Основные принципы сбалансированного питания и здорового рациона.",
+    image: "/images/yslugi/Gastroenterology.webp",
     category: "Питание"
   }
 ];
