@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
+import { analysisDiscounts, biomaterialFeeNote, promotionExpiry, updatedPromotions } from '@/data/updated-promotions';
 
 interface ServiceItem {
   code: string;
@@ -290,24 +291,24 @@ export default function LabCalculatorPage() {
     promotion.style.fontSize = '12px';
     
     const promoTitle = document.createElement('h3');
-    promoTitle.textContent = 'Действует акция: Скидки на анализы';
+    promoTitle.textContent = updatedPromotions[12].title;
     promoTitle.style.fontWeight = 'bold';
     promoTitle.style.marginBottom = '10px';
     
     const promoList = document.createElement('ul');
     promoList.style.marginLeft = '20px';
     
-    const promo1 = document.createElement('li');
-    promo1.textContent = 'Вторник, пятница - 20%';
-    
-    const promo2 = document.createElement('li');
-    promo2.textContent = 'Воскресенье - 25%';
-    
-    promoList.appendChild(promo1);
-    promoList.appendChild(promo2);
+    for (const row of analysisDiscounts) {
+      const item = document.createElement('li');
+      item.textContent = `${row.label} — ${row.value.slice(1)}%`;
+      promoList.appendChild(item);
+    }
+    const promoConditions = document.createElement('p');
+    promoConditions.textContent = `${biomaterialFeeNote} ${promotionExpiry}`;
     
     promotion.appendChild(promoTitle);
     promotion.appendChild(promoList);
+    promotion.appendChild(promoConditions);
     
     // Assemble content
     pdfContent.appendChild(header);
@@ -791,11 +792,12 @@ export default function LabCalculatorPage() {
                   Если вы не знаете какие анализы вам необходимы, запишитесь к врачу на консультацию.
                 </p>
                 <div className="bg-orange-50 rounded-xl p-4">
-                  <p className="text-gray-800">
-                    Скидки на анализы<br/>
-                    Вторник, пятница - 20%<br/>
-                    Воскресенье - 25%
-                  </p>
+                  <Link href="/promo/promo-12" className="font-semibold text-gray-800 underline">{updatedPromotions[12].title}</Link>
+                  <ul className="mt-2 space-y-1 text-gray-800">
+                    {analysisDiscounts.map(row => <li key={row.label}>{row.label} — {row.value.slice(1)}%</li>)}
+                  </ul>
+                  <p className="mt-2 text-sm text-gray-700">{biomaterialFeeNote}</p>
+                  <p className="mt-1 text-sm text-gray-700">{promotionExpiry}</p>
                 </div>
               </div>
 

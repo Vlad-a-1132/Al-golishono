@@ -10,6 +10,8 @@ import winterCards from '@/components/winter/HomePromotionCards.module.css';
 import ClinicLocationMap from '@/components/ClinicLocationMap';
 import HomePromotionsSlider from '@/components/HomePromotionsSlider';
 import HomeDoctorReviews from '@/components/HomeDoctorReviews';
+import Snowfall from '@/components/Snowfall';
+import { analysisDiscounts, biomaterialFeeNote, promotionExpiry, updatedPromotions } from '@/data/updated-promotions';
 
 interface Schedule {
   start: string;
@@ -282,8 +284,9 @@ export default function Home() {
     <div className={`${winter.page} flex flex-col min-h-full bg-white mx-auto`}>
       {/* Основной раздел с заголовком */}
       <section className={`${winter.hero} py-3`}>
-        <div className="mx-auto px-4" style={{ maxWidth: '83rem' }}>
-          <div className="mb-6 ml-0 md:ml-4 lg:ml-8">
+        <Snowfall />
+        <div className="home-hero-content mx-auto px-4" style={{ maxWidth: '83rem' }}>
+          <div className="mb-6 ml-0 pr-12 md:ml-4 lg:ml-8">
             <h1 className="text-2xl md:text-3xl font-bold text-black leading-tight px-4 md:px-0">
               Медицинский центр <span className="italic">Альтамед-Голицыно</span>
             </h1>
@@ -704,18 +707,19 @@ export default function Home() {
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-6 text-center md:text-left px-4 md:px-0 max-w-full overflow-hidden text-ellipsis">
             Акции и специальные предложения
           </h2>
+          <p className="mb-6 px-4 text-sm text-gray-600 md:px-0">{promotionExpiry}</p>
 
           {/* Контейнер для акций */}
           {/* Мобильная версия - 3 блока без слайдера */}
           <div className="md:hidden px-4">
             <div className="flex flex-col gap-4">
               {/* Блок "Скидки на анализы!" */}
-              <Link href="/promo" className={`${winter.promoCard} ${winterCards.card} ${winterCards.lab} bg-[#DAF2FF] rounded-[20px] p-5 h-auto min-h-[160px] flex flex-col justify-between`}>
+              <Link href="/promo/promo-12" className={`${winter.promoCard} ${winterCards.card} ${winterCards.lab} bg-[#DAF2FF] rounded-[20px] p-5 h-auto min-h-[160px] flex flex-col justify-between`}>
                 <div className="flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="text-xl font-bold mb-2">Скидки на анализы!</h3>
-                    <p className="text-base text-gray-700 mb-1">Вторник, пятница — 20%</p>
-                    <p className="text-base text-gray-700">Воскресенье — 25%</p>
+                    {analysisDiscounts.map(row => <p key={row.label} className="mb-1 text-base text-gray-700">{row.shortLabel} — {row.value.slice(1)}%</p>)}
+                    <p className="mt-2 text-xs text-gray-600">{biomaterialFeeNote}</p>
                   </div>
                 </div>
                 <div className="flex items-center justify-end mt-4">
@@ -726,10 +730,10 @@ export default function Home() {
               </Link>
 
               {/* Блок "Скидки пенсионерам" */}
-              <Link href="/promo" className={`${winter.promoCard} ${winterCards.card} ${winterCards.seniors} bg-[#FADFFF] rounded-[20px] p-5 h-auto min-h-[140px] flex flex-col justify-between`}>
+              <Link href="/promo/promo-7" className={`${winter.promoCard} ${winterCards.card} ${winterCards.seniors} bg-[#FADFFF] rounded-[20px] p-5 h-auto min-h-[140px] flex flex-col justify-between`}>
                 <div>
                   <h3 className="text-xl font-bold mb-2">Скидки пенсионерам</h3>
-                  <p className="text-base text-gray-700">Специальные условия</p>
+                  <p className="text-base text-gray-700">{updatedPromotions[7].description}</p>
                 </div>
                 <div className="flex items-center justify-end mt-4">
                   <svg className="w-5 h-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -742,7 +746,7 @@ export default function Home() {
               <Link href="/promo/promo-3" className={`${winter.promoCard} ${winterCards.card} ${winterCards.ct} bg-[#FFF6C1] rounded-[20px] p-5 h-auto min-h-[140px] flex flex-col justify-between`}>
                 <div>
                   <h3 className="text-xl font-bold mb-2">Имплантация зубов</h3>
-                  <p className="text-base text-gray-700">Скидка 30% — цена: 41160 ₽ (было 58800 ₽)</p>
+                  <p className="text-base text-gray-700">{updatedPromotions[3].description}</p>
                 </div>
                 <div className="flex items-center justify-end mt-4">
                   <svg className="w-5 h-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -761,13 +765,13 @@ export default function Home() {
           {/* Десктопная версия - оригинальные блоки */}
           <div className="hidden md:flex flex-col lg:flex-row gap-6 justify-center max-w-[1300px] mx-auto px-4 lg:px-0">
             {/* Левый большой блок */}
-            <Link href="/promo" className={`${winter.promoCard} ${winterCards.card} ${winterCards.lab} bg-[#DAF2FF] rounded-[20px] w-full lg:w-[593px] h-[300px] md:h-[374px] flex flex-shrink-0 relative overflow-hidden cursor-pointer`}>
+            <Link href="/promo/promo-12" className={`${winter.promoCard} ${winterCards.card} ${winterCards.lab} bg-[#DAF2FF] rounded-[20px] w-full lg:w-[593px] h-[300px] md:h-[374px] flex flex-shrink-0 relative overflow-hidden cursor-pointer`}>
               <div className="p-6 md:p-8 flex flex-col justify-between z-10 w-full lg:w-[60%]">
                 <div>
                   <h3 className="text-2xl md:text-3xl font-bold mb-4">Скидки на анализы!</h3>
                   <div className="text-black text-sm md:text-base">
-                    <p>Вторник, пятница — 20%</p>
-                    <p>Воскресенье — 25%</p>
+                    {analysisDiscounts.map(row => <p key={row.label}>{row.shortLabel} — {row.value.slice(1)}%</p>)}
+                    <p className="mt-2 text-xs">{biomaterialFeeNote}</p>
                   </div>
                 </div>
 
@@ -792,9 +796,10 @@ export default function Home() {
               {/* Верхний ряд */}
               <div className="flex flex-col md:flex-row gap-4 md:gap-6">
                 {/* Блок 2 */}
-                <Link href="/promo" className={`${winter.promoCard} ${winterCards.card} ${winterCards.seniors} bg-[#FADFFF] rounded-[20px] w-full md:w-full h-[175px] p-4 md:p-6 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer`}>
+                <Link href="/promo/promo-7" className={`${winter.promoCard} ${winterCards.card} ${winterCards.seniors} bg-[#FADFFF] rounded-[20px] w-full md:w-full min-h-[175px] p-4 md:p-6 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer`}>
                   <div className="text-center mb-4 z-10">
                     <h3 className="text-lg md:text-2xl font-bold mb-2 text-gray-900">Скидки пенсионерам</h3>
+                    <p className="text-sm text-gray-700 md:text-base">{updatedPromotions[7].description}</p>
                   </div>
 
                   <div className="bg-white text-gray-900 rounded-full px-6 md:px-8 py-2 md:py-3 text-sm md:text-base font-semibold shadow-md hover:shadow-lg hover:bg-gray-50 transition-all duration-200 z-10">
@@ -816,12 +821,12 @@ export default function Home() {
               {/* Нижний ряд */}
               <div className="flex flex-col md:flex-row gap-4 md:gap-6">
                 {/* Блок 4 — Имплантация зубов */}
-                <Link href="/promo/promo-3" className={`${winter.promoCard} ${winterCards.card} ${winterCards.ct} bg-[#FFF6C1] rounded-[20px] w-full md:w-full h-[175px] p-4 md:p-6 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer`}>
+                <Link href="/promo/promo-3" className={`${winter.promoCard} ${winterCards.card} ${winterCards.ct} bg-[#FFF6C1] rounded-[20px] w-full md:w-full min-h-[175px] p-4 md:p-6 flex flex-col items-center justify-center relative overflow-hidden cursor-pointer`}>
                   <div className="text-center mb-4 z-10">
                     <h3 className="text-lg md:text-2xl font-bold mb-2 text-gray-900">
                       Имплантация зубов
                     </h3>
-                    <p className="text-gray-700 text-sm md:text-base">Скидка 30% — цена: 41160 ₽ (было 58800 ₽)</p>
+                    <p className="text-gray-700 text-sm md:text-base">{updatedPromotions[3].description}</p>
                   </div>
 
                   <div className="bg-white text-gray-900 rounded-full px-6 md:px-8 py-2 md:py-3 text-sm md:text-base font-semibold shadow-md hover:shadow-lg hover:bg-gray-50 transition-all duration-200 z-10">

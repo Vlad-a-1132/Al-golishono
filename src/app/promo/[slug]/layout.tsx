@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { updatedPromotionsBySlug } from '@/data/updated-promotions';
 
 // Данные акций для генерации статических параметров
 export function generateStaticParams() {
@@ -20,39 +21,7 @@ const promotionsData: Record<string, {
   description: string;
   image?: string;
 }> = {
-  'promo-12': {
-    title: 'Скидки на анализы',
-    description: 'Скидка на анализы в Альтамед Голицыно: во вторник и пятницу — 20%, в воскресенье — 25%.',
-    image: '/images/slides/3-analizy.webp',
-  },
-  'promo-1': {
-    title: 'Профессиональная гигиена полости рта — 4600 ₽',
-    description:
-      'Профессиональная гигиена полости рта в Альтамед Голицыно за фиксированную цену 4600 ₽, без указания процента. Комплексная чистка и уход под контролем стоматолога.',
-    image: '/images/doctors/doctor banner/5f7a2bdf-c02e-4be9-8d70-20f740761fd2.webp',
-  },
-  'promo-2': {
-    title: 'Комплексное ультразвуковое исследование для женщин',
-    description: 'Комплексное УЗИ для женщин в Голицыно - УЗИ органов малого таза + молочных желез + щитовидной железы за 5000 ₽. Экономия 1200 рублей.',
-    image: '/images/slides/yzi.webp',
-  },
-  'promo-3': {
-    title: 'Скидки для пенсионеров и многодетных',
-    description: 'Скидки 10% для пенсионеров и многодетных семей на все услуги клиники Альтамед Голицыно. Исключение: стоматология.',
-    image: '/images/slides/2-pensia.webp',
-  },
-  'promo-7': {
-    title: 'Скидки для пенсионеров',
-    description:
-      'Скидка 10% для пенсионеров на приём врача, УЗИ и анализы в клинике Альтамед Голицыно. Не действует на ортопедию и имплантацию.',
-    image: '/images/slides/2-pensia.webp',
-  },
-  'promo-9': {
-    title: 'Детям (педиатр): приём со скидкой 20%',
-    description:
-      'Приём педиатра в Альтамед Голицыно со скидкой 20% для детей. Запись на консультацию и наблюдение у педиатра.',
-    image: '/images/doctors/doctor banner/3cd15f11-ac00-4095-afc7-ee19d84b37fe.webp',
-  },
+  ...updatedPromotionsBySlug,
   'promo-10': {
     title: 'Лазерная эпиляция: скидки — до 40%',
     description:
@@ -88,11 +57,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${promo.title} - Акции | Альтамед Голицыно`,
       description: promo.description,
-      url: `https://altamed-s.ru/promo/${slug}`,
+      url: `https://altamed-golitsino.ru/promo/${slug}`,
       siteName: 'Альтамед Голицыно',
       images: promo.image ? [
         {
-          url: `https://altamed-s.ru${promo.image}`,
+          url: `https://altamed-golitsino.ru${promo.image}`,
           width: 1200,
           height: 630,
           alt: promo.title,
@@ -102,7 +71,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'website',
     },
     alternates: {
-      canonical: `https://altamed-s.ru/promo/${slug}`,
+      canonical: `https://altamed-golitsino.ru/promo/${slug}`,
     },
   };
 }

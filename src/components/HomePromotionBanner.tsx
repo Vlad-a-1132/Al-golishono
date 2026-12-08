@@ -26,13 +26,12 @@ export default function HomePromotionBanner({ promotion, paused }: { promotion: 
       <p className={styles.serviceTag}>{promotion.serviceTag}</p>
       <h2 className={styles.heading}>{promotion.heading?.[0]}<br />{promotion.heading?.[1]}</h2>
       {promotion.descriptor && <p className={styles.descriptor}>{promotion.descriptor}</p>}
-      {id === 'laboratory' ? <div className={`${styles.offer} ${styles.weekly}`}>
-        <div className={styles.weeklyRow}><small>Вторник, пятница</small><strong>−20<span>%</span></strong></div>
-        <div className={styles.weeklyRow}><small>Воскресенье</small><strong>−25<span>%</span></strong></div>
+      {promotion.discountRows ? <div className={`${styles.offer} ${styles.weekly}`}>
+        {promotion.discountRows.map(row => <div key={row.label} className={styles.weeklyRow}><small>{row.label}</small><strong>{row.value}<span>%</span></strong></div>)}
       </div> : <div className={styles.offer}>
         {id === 'pediatrics' && <small className={styles.discountWord}>Скидка на приём</small>}
         <strong>{id === 'laser' && <span className={styles.qualifier}>до </span>}{promotion.value}<span>{promotion.unit === '₽' ? ' ₽' : promotion.unit}</span></strong>
-        {id === 'implantation' ? <small><del>58 800 ₽</del><span>Цена по акции</span></small> : promotion.note && <small>{promotion.note}</small>}
+        {promotion.note && <small>{promotion.note}</small>}
       </div>}
     </div>
     {id === 'hygiene' && <div className={styles.priceRule} aria-hidden="true" />}

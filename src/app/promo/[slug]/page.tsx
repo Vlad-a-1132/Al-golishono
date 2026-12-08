@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { updatedPromotions, promotionExpiry, seniorDiscounts, seniorEligibilityNote } from "@/data/updated-promotions";
 import { useParams } from "next/navigation";
 import AppointmentForm from '@/components/AppointmentForm';
 
-type DayServiceItem = string | { name: string; discount: string; highlighted?: boolean };
-type PromoWithDayServices = { mondayServices?: DayServiceItem[]; fridayServices?: DayServiceItem[] };
 
 export default function PromoDetailPage() {
   const params = useParams();
@@ -13,47 +12,9 @@ export default function PromoDetailPage() {
 
   // Данные акций
   const promotions = [
-    {
-      id: 12,
-      category: "laboratory",
-      image: "/images/slides/3-analizy.webp",
-      title: "Скидки на анализы",
-      description: "Вторник, пятница — 20%; воскресенье — 25%",
-      fullDescription: "Скидка на анализы в клинике «Альтамед Голицыно»: во вторник и пятницу — 20%, в воскресенье — 25%.",
-      details: [
-        "Вторник и пятница — скидка 20%",
-        "Воскресенье — скидка 25%"
-      ]
-    },
-    {
-      id: 1,
-      category: "dentistry",
-      image: "/images/doctors/doctor banner/5f7a2bdf-c02e-4be9-8d70-20f740761fd2.webp",
-      title: "Профессиональная гигиена полости рта — 4600 ₽",
-      description: "Фиксированная цена, без указания процента.",
-      fullDescription:
-        "Профессиональная гигиена полости рта по фиксированной цене 4600 ₽ — без указания процента. Комплексная чистка, удаление мягкого и твёрдого налёта, полировка эмали под контролем стоматолога в клинике «Альтамед Голицыно».",
-      details: [
-        "Фиксированная цена: 4600 ₽",
-        "Единая стоимость услуги, без указания процента",
-        "Комплексная профессиональная гигиена",
-        "Удаление зубных отложений",
-        "Полировка эмали"
-      ]
-    },
-    {
-      id: 9,
-      category: "pediatrics",
-      image: "/images/doctors/doctor banner/3cd15f11-ac00-4095-afc7-ee19d84b37fe.webp",
-      title: "Детям (педиатр)",
-      description: "Приём педиатра — скидка 20%",
-      fullDescription:
-        "Приём педиатра в медицинском центре «Альтамед Голицыно» со скидкой 20%. Запись на консультацию и наблюдение для детей.",
-      details: [
-        "Скидка 20% на приём педиатра",
-        "Акция для детей (педиатр)"
-      ]
-    },
+    updatedPromotions[12],
+    updatedPromotions[1],
+    updatedPromotions[9],
     {
       id: 10,
       category: "cosmetology",
@@ -82,56 +43,9 @@ export default function PromoDetailPage() {
         "Лекарственные препараты для капельниц: оплата отдельно или в составе курса — условие уточняется при записи"
       ]
     },
-    {
-      id: 2,
-      category: "dentistry",
-      image: "/images/promo/st prom.png",
-      title: "Лечение зубов (терапия)",
-      description: "Скидка 20% на все виды лечения",
-      fullDescription: "В феврале действует скидка 20% на все виды терапевтического лечения зубов. Качественное лечение кариеса, пульпита, периодонтита по выгодной цене.",
-      details: [
-        "Скидка 20% на лечение",
-        "Лечение кариеса",
-        "Лечение пульпита",
-        "Лечение периодонтита",
-        "Реставрация зубов",
-        "Современные материалы"
-      ]
-    },
-    {
-      id: 3,
-      category: "dentistry",
-      image: "/images/yslugi/implant.webp",
-      title: "Имплантация зубов",
-      description: "Скидка 30% — цена: 41160 ₽ (было 58800 ₽)",
-      fullDescription: "Уникальное предложение февраля! Имплантация одного зуба со скидкой 30%. Используем качественные импланты проверенных производителей. Экономия 17640 рублей на один имплант!",
-      details: [
-        "Скидка 30% на имплантацию",
-        "Цена за 1 зуб: 41160 ₽",
-        "Обычная цена: 58800 ₽",
-        "Экономия: 17640 ₽",
-        "Качественные импланты",
-        "Гарантия на работу",
-        "Консультация имплантолога"
-      ]
-    },
-    {
-      id: 7,
-      category: "consultations",
-      image: "/images/slides/2-pensia.webp",
-      title: "Скидки для пенсионеров",
-      description: "10% на приём врача, УЗИ, анализы",
-      fullDescription: "Клиника «Альтамед-Голицыно» заботится о доступности медицинских услуг для пенсионеров. Постоянная скидка 10% на приём врача, УЗИ и анализы.",
-      details: [
-        "Скидка 10% для пенсионеров",
-        "Распространяется на приём врача",
-        "Распространяется на УЗИ",
-        "Распространяется на анализы",
-        "Не действует на ортопедию и имплантацию",
-        "При предъявлении пенсионного удостоверения",
-        "Скидки не суммируются"
-      ]
-    }
+    updatedPromotions[2],
+    updatedPromotions[3],
+    updatedPromotions[7]
   ];
 
   // Находим текущую акцию по slug
@@ -193,12 +107,13 @@ export default function PromoDetailPage() {
         <div className="relative mx-auto px-4 py-16 md:py-24" style={{ maxWidth: '83rem' }}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 [overflow-wrap:anywhere]">
                 {promo.title}
               </h1>
               <p className="text-lg md:text-xl mb-8 text-emerald-100">
                 {promo.description}
               </p>
+              {updatedPromotions[promo.id] && <p className="mb-6 text-sm text-white">{promotionExpiry}</p>}
             </div>
             <div className="relative">
               <img 
@@ -281,81 +196,17 @@ export default function PromoDetailPage() {
         </section>
       )}
 
-      {/* Специальный блок для акции "День пенсионера" */}
       {promo.id === 7 && (
-        <section className="py-12 bg-gradient-to-br from-emerald-50 to-blue-50">
+        <section className="bg-emerald-50 py-8">
           <div className="mx-auto px-4" style={{ maxWidth: '83rem' }}>
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Услуги со скидкой</h2>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Понедельник */}
-              <div className="bg-white rounded-2xl shadow-lg p-6 border-2 border-emerald-500">
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mr-3">
-                    <span className="text-white font-bold text-lg">Пн</span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-900">Понедельник</h3>
-                    <p className="text-emerald-600 font-semibold text-lg">Скидка 20%</p>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  {(promo as PromoWithDayServices).mondayServices?.map((service, idx) => {
-                    const isHighlighted = typeof service === 'object' && service.highlighted;
-                    const serviceName = typeof service === 'object' ? `${service.name} – ${service.discount}` : service;
-                    
-                    return (
-                      <div 
-                        key={idx} 
-                        className={`flex items-center ${isHighlighted ? 'bg-orange-50 rounded-lg p-3 border border-orange-200' : 'text-gray-700'}`}
-                      >
-                        <svg className={`w-5 h-5 ${isHighlighted ? 'text-orange-500' : 'text-emerald-500'} mr-2 flex-shrink-0`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span className={`text-sm ${isHighlighted ? 'text-orange-700 font-semibold' : ''}`}>
-                          {serviceName}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Пятница */}
-              <div className="bg-white rounded-2xl shadow-lg p-6 border-2 border-blue-500">
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-3">
-                    <span className="text-white font-bold text-lg">Пт</span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-900">Пятница</h3>
-                    <p className="text-blue-600 font-semibold text-lg">Скидка 20%</p>
-                    <p className="text-orange-600 font-semibold text-sm">Отдельные услуги — скидка 25%</p>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  {(promo as PromoWithDayServices).fridayServices?.map((service, idx) => {
-                    const isHighlighted = typeof service === 'object' && service.highlighted;
-                    const serviceName = typeof service === 'object' ? `${service.name} – ${service.discount}` : service;
-                    const serviceDiscount = typeof service === 'object' ? service.discount : null;
-                    
-                    return (
-                      <div 
-                        key={idx} 
-                        className={`flex items-center ${isHighlighted ? 'bg-orange-50 rounded-lg p-3 border border-orange-200' : 'text-gray-700'}`}
-                      >
-                        <svg className={`w-5 h-5 ${isHighlighted ? 'text-orange-500' : 'text-blue-500'} mr-2 flex-shrink-0`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span className={`text-sm ${isHighlighted ? 'text-orange-700 font-semibold' : ''}`}>
-                          {serviceName}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            <h2 className="mb-6 text-2xl font-bold text-gray-900">Услуги со скидкой</h2>
+            <dl className="grid divide-y divide-emerald-200 border-y border-emerald-200 md:grid-cols-2 md:divide-x md:divide-y-0">
+              {seniorDiscounts.map(row => <div key={row.label} className="flex items-center justify-between gap-6 px-4 py-6">
+                <dt className="text-lg font-medium text-gray-800">{row.label}</dt>
+                <dd className="text-3xl font-semibold text-emerald-800">{row.value}%</dd>
+              </div>)}
+            </dl>
+            <p className="mt-4 text-sm text-gray-600">{seniorEligibilityNote}</p>
           </div>
         </section>
       )}

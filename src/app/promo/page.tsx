@@ -1,10 +1,19 @@
 "use client"
 
 import Link from "next/link";
+import { updatedPromotions } from "@/data/updated-promotions";
 
 export default function PromoPage() {
   // Данные акций
   const promotions = [
+    {
+      id: 14,
+      category: "birthday",
+      image: "/images/slides/winter-series/birthday-gift.webp",
+      title: "В день рождения — скидка 10%",
+      description: "На все услуги клиники. Акция действует по 31.12.2026.",
+      href: "/promo/birthday"
+    },
     {
       id: 13,
       category: "laboratory",
@@ -13,27 +22,9 @@ export default function PromoPage() {
       description: "Комплексные исследования по специальным ценам",
       href: "/promo/kdl"
     },
-    {
-      id: 12,
-      category: "laboratory",
-      image: "/images/slides/3-analizy.webp",
-      title: "Скидки на анализы",
-      description: "Вторник, пятница — 20%; воскресенье — 25%"
-    },
-    {
-      id: 1,
-      category: "dentistry",
-      image: "/images/doctors/doctor banner/5f7a2bdf-c02e-4be9-8d70-20f740761fd2.webp",
-      title: "Профессиональная гигиена полости рта — 4600 ₽",
-      description: "Фиксированная цена, без указания процента."
-    },
-    {
-      id: 9,
-      category: "pediatrics",
-      image: "/images/doctors/doctor banner/3cd15f11-ac00-4095-afc7-ee19d84b37fe.webp",
-      title: "Детям (педиатр)",
-      description: "Приём педиатра — скидка 20%"
-    },
+    updatedPromotions[12],
+    updatedPromotions[1],
+    updatedPromotions[9],
     {
       id: 10,
       category: "cosmetology",
@@ -49,27 +40,9 @@ export default function PromoPage() {
       description:
         "Скидка 20%. Обязательно: направление от врача и препараты (оплачиваются отдельно или в курсе — уточняйте при записи)."
     },
-    {
-      id: 2,
-      category: "dentistry",
-      image: "/images/promo/st prom.png",
-      title: "Лечение зубов (терапия)",
-      description: "Скидка 20% на все виды лечения"
-    },
-    {
-      id: 3,
-      category: "dentistry",
-      image: "/images/yslugi/implant.webp",
-      title: "Имплантация зубов",
-      description: "Скидка 30% — цена: 41160 ₽ (было 58800 ₽)"
-    },
-    {
-      id: 7,
-      category: "consultations",
-      image: "/images/slides/2-pensia.webp",
-      title: "Скидки для пенсионеров",
-      description: "10% на приём врача, УЗИ, анализы"
-    }
+    updatedPromotions[2],
+    updatedPromotions[3],
+    updatedPromotions[7]
   ];
 
 
@@ -125,7 +98,7 @@ export default function PromoPage() {
                       <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
                         {promo.title}
                       </h3>
-                      <p className="text-sm text-gray-600 line-clamp-3">
+                      <p className="text-sm text-gray-600">
                         {promo.description}
                       </p>
                     </div>

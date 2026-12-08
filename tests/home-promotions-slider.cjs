@@ -11,7 +11,17 @@ const promotions = [
   ['infusions', '/promo/promo-11'], ['treatment', '/promo/promo-2'],
   ['implantation', '/promo/promo-3'], ['laboratory', '/promo/promo-12'],
   ['seniors', '/promo/promo-7'],
+  ['birthday', '/promo/birthday'],
 ];
+const currentOfferTerms = {
+  hygiene: ['4 000 ₽'],
+  pediatrics: ['−30%'],
+  treatment: ['−30%', 'Понедельник и четверг'],
+  implantation: ['Osstem', '45 000 ₽', 'Без формирователя десны'],
+  laboratory: ['Пн–пт', '−10%', 'Суббота', '−20%', 'Воскресенье', '−25%'],
+  seniors: ['Приём врача', '−10%', 'УЗИ', '−5%'],
+  birthday: ['−10%', 'На все услуги'],
+};
 
 async function check(engine, options) {
   const browser = await engine.launch(options);
@@ -26,7 +36,7 @@ async function check(engine, options) {
     await page.clock.install({ time: new Date('2026-12-02T10:00:00Z') });
     await page.clock.pauseAt(new Date('2026-12-02T10:00:01Z'));
     await page.goto(base, { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: 'Слайд 9', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Слайд 10', exact: true }).waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
     const slider = page.locator('.home-slider');
@@ -40,6 +50,8 @@ async function check(engine, options) {
       for (let index = 0; index < promotions.length; index++) {
         const [id, href] = promotions[index];
         await select(index);
+        const content = await article.innerText();
+        for (const term of currentOfferTerms[id] || []) assert.ok(content.includes(term), `${id}: missing current term ${term}`);
         await article.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
         assert.equal(await slider.locator('.home-slider-footer a').getAttribute('href'), href);
         assert.equal(await slider.getByRole('button', { name: 'Слайд ' + (index + 1), exact: true }).getAttribute('aria-pressed'), 'true');
@@ -64,6 +76,14 @@ async function check(engine, options) {
         });
         assert.deepEqual(layout.outside, [], `${engine.name()} ${width} ${id}: text outside banner`);
         assert.ok(!layout.overlapsNote, `${engine.name()} ${width} ${id}: note overlaps offer`);
+        if (['implantation', 'treatment', 'laboratory', 'seniors'].includes(id)) {
+          const clearOfControls = await slider.evaluate(el => {
+            const copy = el.querySelector('[class*="_copy_"]');
+            const controls = el.querySelector('[aria-label="Управление слайдами"]');
+            return copy.getBoundingClientRect().bottom + 3 <= controls.getBoundingClientRect().top;
+          });
+          assert.ok(clearOfControls, `${engine.name()} ${width} ${id}: offer overlaps navigation`);
+        }
         assert.ok(Math.abs(layout.ratio - 548 / 358) < .01);
         assert.ok(layout.fullWidth && !layout.overflowsPage);
         const overlay = await slider.locator('[aria-label="Управление слайдами"]').evaluate(el => {
@@ -89,7 +109,7 @@ async function check(engine, options) {
     }
     await select(0);
     await slider.getByRole('button', { name: 'Предыдущий слайд', exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('.home-slider article').dataset.promotion === 'seniors');
+    await page.waitForFunction(() => document.querySelector('.home-slider article').dataset.promotion === 'birthday');
     await slider.getByRole('button', { name: 'Следующий слайд', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('.home-slider article').dataset.promotion === 'kdl');
     const leave = async () => {
@@ -169,7 +189,7 @@ async function check(engine, options) {
       }
     }
     assert.deepEqual(errors, []);
-    console.log(`${engine.name()}: all 9 banners at 320/390/820/1440, assets, links, wrapping, motion, controls, autoplay and accessibility passed`);
+    console.log(`${engine.name()}: all ${promotions.length} banners at 320/390/820/1440, assets, links, wrapping, motion, controls, autoplay and accessibility passed`);
   } finally { await browser.close(); }
 }
 

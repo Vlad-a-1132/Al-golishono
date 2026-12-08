@@ -5,6 +5,7 @@ import Image from 'next/image';
 import AppointmentForm from '@/components/AppointmentForm';
 import DentalPromoBanner from '@/components/DentalPromoBanner';
 import winter from '@/components/winter/WinterTheme.module.css';
+import { biomaterialFeeNote, promotionExpiry, seniorEligibilityNote, updatedPromotions } from '@/data/updated-promotions';
 
 export default function ServicesPage() {
   
@@ -1028,6 +1029,7 @@ export default function ServicesPage() {
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
             Акции
           </h2>
+          <p className="mb-6 text-center text-sm text-gray-600">{promotionExpiry}</p>
           <div className={`${winter.promoGrid} service-promo-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6`}>
             {/* Имплантация зубов */}
             <Link href="/promo/promo-3" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group min-h-[300px] md:min-h-[377px] flex flex-col">
@@ -1041,7 +1043,7 @@ export default function ServicesPage() {
               <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-emerald-500 flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Имплантация зубов</h3>
-                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">Скидка 30% — цена: 41160 ₽ (было 58800 ₽)</p>
+                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">{updatedPromotions[3].description}</p>
                 </div>
                 <div className="flex-shrink-0 h-8 flex items-center justify-end hidden md:flex">
                   <span className="hidden bg-white text-emerald-600 rounded-full px-4 py-1.5 text-xs font-medium mr-2">Подробнее</span>
@@ -1066,7 +1068,8 @@ export default function ServicesPage() {
               <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-[#c49a68] flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Скидки для пенсионеров</h3>
-                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">10% на приём врача, УЗИ, анализы</p>
+                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">{updatedPromotions[7].description}</p>
+                  <p className="mt-2 text-xs leading-snug text-white/95">{seniorEligibilityNote}</p>
                 </div>
                 <div className="flex-shrink-0 h-8 flex items-center justify-end hidden md:flex">
                   <span className="hidden bg-white text-[#c49a68] rounded-full px-4 py-1.5 text-xs font-medium mr-2">Подробнее</span>
@@ -1091,7 +1094,7 @@ export default function ServicesPage() {
               <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-[#69a0bd] flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Профессиональная гигиена полости рта</h3>
-                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">Цена: 4600 ₽ (было 6600 ₽)</p>
+                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">{updatedPromotions[1].description}</p>
                 </div>
                 <div className="flex-shrink-0 h-8 flex items-center justify-end hidden md:flex">
                   <span className="hidden bg-white text-[#69a0bd] rounded-full px-4 py-1.5 text-xs font-medium mr-2">Подробнее</span>
@@ -1105,7 +1108,7 @@ export default function ServicesPage() {
             </Link>
 
             {/* Скидки на анализы */}
-            <Link href="/promo" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group min-h-[300px] md:min-h-[377px] flex flex-col">
+            <Link href="/promo/promo-12" className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer group min-h-[300px] md:min-h-[377px] flex flex-col">
               <div className="h-[200px] md:h-[259.22px] relative flex-shrink-0">
                 <img 
                   src="/images/slides/3-analizy.webp" 
@@ -1116,7 +1119,8 @@ export default function ServicesPage() {
               <div className="min-h-[100px] md:min-h-[118px] flex-1 bg-orange-500 flex flex-col flex-shrink-0 px-4 md:px-6 py-3">
                 <div className="flex-1 min-h-0 flex flex-col justify-center">
                   <h3 className="text-white font-semibold text-sm md:text-lg leading-tight">Скидки на анализы</h3>
-                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">Вт, пт — 20%, вс — 25%</p>
+                  <p className="text-white/95 text-xs md:text-sm mt-0.5 leading-tight">{updatedPromotions[12].description}</p>
+                  <p className="mt-2 text-xs leading-snug text-white/95">{biomaterialFeeNote}</p>
                 </div>
                 <div className="flex-shrink-0 h-8 flex items-center justify-end hidden md:flex">
                   <span className="hidden bg-white text-orange-500 rounded-full px-4 py-1.5 text-xs font-medium mr-2">Подробнее</span>

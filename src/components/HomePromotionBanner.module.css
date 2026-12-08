@@ -77,17 +77,32 @@
 .weeklyRow { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 5px; border-bottom: 1px solid #30768530; }
 .weekly .weeklyRow strong { color: #185971; font-size: 35px; line-height: 1; }
 .weeklyRow small { display: block; flex-shrink: 0; color: #305767; margin: 0; font-size: 11px; line-height: 1.2; }
+.laboratory .copy { top: 18%; }
+.laboratory .heading { font-size: 34px; }
+.laboratory .offer.weekly { width: 75%; gap: 4px; margin-top: 10px; }
+.laboratory .weeklyRow { padding-bottom: 4px; }
+.laboratory .weeklyRow strong { font-size: 28px; }
 .seniors { color: #263d33; background: #d5dfd1; }
 .seniors .bannerBrand, .seniors .serviceTag, .seniors .descriptor, .seniors .offer small { color: #304c3e; }
 .seniors .heading { font-size: 38px; }
 .seniors .offer strong { color: #234a36; }
+.seniors .offer.weekly { width: 75%; margin-top: 10px; }
+.seniors .weeklyRow strong { font-size: 30px; }
+.birthday { color: #173f35; background: #edd2cd; }
+.birthday .bannerBrand, .birthday .serviceTag { color: #345b4c; }
+.birthday .copy { width: 53%; top: 20%; }
+.birthday .heading { font-size: 40px; line-height: 1.02; }
+.birthday .offer { margin-top: 16px; }
+.birthday .offer strong { color: #174e3c; font-size: 73px; }
+.birthday .offer small { color: #254d42; font-size: 14px; font-weight: 600; }
+.birthday .medicalNote { color: #456154; }
 .kdl { background: #ab125d; }
 .kdlPhoto { display: block; width: 100%; height: 100%; object-fit: fill; }
 .kdlAccessible { display: none; }
 .srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .hygiene .scenePhoto, .laser .scenePhoto { animation: settle 3.6s cubic-bezier(.15,.55,.3,1) both; }
 .hygiene .priceRule { animation: underline 1.3s .35s ease both; }
-.pediatrics .scenePhoto, .treatment .scenePhoto, .seniors .scenePhoto, .laboratory .scenePhoto { animation: approach 3.8s cubic-bezier(.15,.55,.3,1) both; }
+.pediatrics .scenePhoto, .treatment .scenePhoto, .seniors .scenePhoto, .laboratory .scenePhoto, .birthday .scenePhoto { animation: approach 3.8s cubic-bezier(.15,.55,.3,1) both; }
 .implantation .implantCrown { animation: crown-seat 2.5s cubic-bezier(.16,.65,.3,1) both; }
 .implantation .implantGlint { animation: titanium-light 3.7s ease both; }
 .infusions .infusionDrop { animation: drip 3s ease both; }
@@ -113,6 +128,8 @@
   .pediatrics .offer { margin-top: 12px; }
   .pediatrics .offer strong { font-size: 45px; }
   .implantation .heading { font-size: 28px; }
+  .implantation .copy, .treatment .copy { top: 16%; }
+  .implantation .offer, .treatment .offer { margin-top: 8px; }
   .implantation .offer strong { font-size: 40px; }
   .infusions .heading, .seniors .heading { font-size: 28px; }
   .laboratory .copy { top: 18%; }
@@ -120,6 +137,21 @@
   .weeklyRow { gap: 7px; padding-bottom: 3px; }
   .weekly .weeklyRow strong { font-size: 30px; }
   .weeklyRow small { font-size: 9px; }
+  .laboratory .copy { top: 16%; }
+  .laboratory .serviceTag, .seniors .serviceTag { display: none; }
+  .laboratory .heading { font-size: 26px; }
+  .laboratory .offer.weekly { gap: 3px; margin-top: 6px; }
+  .laboratory .weeklyRow { padding-bottom: 2px; }
+  .laboratory .weeklyRow strong { font-size: 22px; }
+  .seniors .offer.weekly { gap: 4px; margin-top: 8px; }
+  .seniors .weeklyRow { padding-bottom: 3px; }
+  .seniors .weeklyRow strong { font-size: 26px; }
+  .birthday .copy { top: 18%; }
+  .birthday .serviceTag { display: none; }
+  .birthday .heading { font-size: 30px; }
+  .birthday .offer { margin-top: 8px; }
+  .birthday .offer strong { font-size: 44px; }
+  .birthday .offer small { margin-top: 4px; font-size: 11px; }
 }
 @container home-promotion (max-width: 340px) {
   .copy { top: 19%; }
@@ -134,6 +166,7 @@
   .pediatrics .offer strong { font-size: 36px; }
   .pediatrics .discountWord { margin-bottom: 4px; }
   .implantation .heading { font-size: 24px; }
+  .implantation .serviceTag, .treatment .serviceTag { display: none; }
   .implantation .offer strong { font-size: 34px; }
   .bannerBrand { font-size: 8px; }
   .infusions .heading, .seniors .heading { font-size: 24px; }
@@ -143,6 +176,18 @@
   .weeklyRow { gap: 5px; padding-bottom: 2px; }
   .weekly .weeklyRow strong { font-size: 25px; }
   .weeklyRow small { font-size: 8px; }
+  .laboratory .copy { top: 16%; }
+  .laboratory .heading { font-size: 22px; }
+  .laboratory .offer.weekly { gap: 2px; margin-top: 4px; }
+  .laboratory .weeklyRow { padding-bottom: 1px; }
+  .laboratory .weeklyRow strong { font-size: 18px; }
+  .seniors .offer.weekly { gap: 3px; margin-top: 6px; }
+  .seniors .weeklyRow { padding-bottom: 1px; }
+  .seniors .weeklyRow strong { font-size: 22px; }
+  .birthday .copy { top: 17%; }
+  .birthday .heading { font-size: 25px; }
+  .birthday .offer strong { font-size: 38px; }
+  .birthday .offer small { font-size: 10px; }
 }
 @media (max-width: 639px) {
   .footer { min-height: 68px; padding: 12px; font-size: 10px; gap: 8px; }

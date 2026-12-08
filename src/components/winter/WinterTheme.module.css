@@ -6,6 +6,8 @@
 }
 
 .page h1, .page h2 { color: #174c3d; }
+.hero { position: relative; isolation: isolate; }
+.hero > :global(.home-hero-content) { position: relative; z-index: 1; }
 .page h1, .page h2 { position: relative; }
 .page h2::after {
   content: '';
