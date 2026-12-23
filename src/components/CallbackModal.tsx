@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, FormEvent } from "react";
 import Image from "next/image";
+import { clinicWorkingHours } from '@/data/clinic-hours';
 
 export default function CallbackModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -198,7 +199,7 @@ export default function CallbackModal() {
                 </svg>
                 +7 (495) 989 64 80
               </a>
-              <div className="mt-2 text-xs text-gray-500">Пн–Вс: 08:00 — 21:00</div>
+              <div className="mt-2 text-xs text-gray-500">{clinicWorkingHours}</div>
             </div>
           </div>
         </div>

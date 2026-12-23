@@ -36,11 +36,6 @@ const advantages = [
       "Уникальная система подогрева воды даёт возможность настраивать температуру, обеспечивая максимальный комфорт даже для пациентов с повышенной чувствительностью зубов."
   },
   {
-    title: "Идеально для детей",
-    description:
-      "Безболезненный и комфортный процесс делает AIRFLOW® Prophylaxis Master оптимальным выбором для профессиональной гигиены у детей."
-  },
-  {
     title: "Работа с пародонтальными карманами",
     description:
       "PERIOFLOW® результативно прочищает глубокие пародонтальные карманы от 4 до 9 мм без потребности в хирургическом вмешательстве."
@@ -61,7 +56,6 @@ const indications = [
   "Гигиена вокруг имплантатов",
   "Профилактика мукозита и периимлантита",
   "Очистка композитных реставраций",
-  "Профгигиена у детей",
   "Гигиена для пациентов с повышенной чувствительностью зубов"
 ] as const;
 
@@ -131,7 +125,7 @@ export default function AirflowProphylaxisMasterPage() {
               </h1>
               <p className="text-lg md:text-xl mb-8 text-emerald-100">
                 Швейцарское оборудование для полного устранения биоплёнки, пигментированных участков и зубных отложений. 
-                Безболезненный процесс для взрослых и детей в клинике «Альтамед Голицыно» в Альтамед Голицыно
+                Безболезненный процесс для взрослых в клинике «Альтамед Голицыно» в Альтамед Голицыно
               </p>
             </div>
             <div className="relative">
@@ -170,7 +164,7 @@ export default function AirflowProphylaxisMasterPage() {
               <p>
                 На уровень комфорта процедуры влияет уникальная система подогрева воды, дающая возможность 
                 настраивать и контролировать её температуру. AIRFLOW® Prophylaxis Master – это оптимальный выбор 
-                для профессиональной гигиены у детей и пациентов с повышенной чувствительностью зубов.
+                для профессиональной гигиены у пациентов с повышенной чувствительностью зубов.
               </p>
             </div>
             <div className="bg-gray-50 rounded-[20px] p-6 shadow-md border-l-4 border-[#4A5568]">
@@ -276,9 +270,6 @@ export default function AirflowProphylaxisMasterPage() {
                 <p>
                   Уникальная система подогрева воды даёт возможность настраивать температуру, гарантируя максимальный 
                   комфорт даже для пациентов с повышенной чувствительностью зубов.
-                </p>
-                <p>
-                  Процедура оптимальна для детей, поскольку проходит безболезненно и не создаёт дискомфортных ощущений.
                 </p>
               </div>
             </div>
@@ -445,24 +436,7 @@ export default function AirflowProphylaxisMasterPage() {
               </div>
             </details>
 
-            <details className="group bg-gray-50 rounded-[20px] shadow-md border border-gray-100">
-              <summary className="cursor-pointer px-6 py-4 flex items-center justify-between text-left">
-                <span className="text-lg font-semibold text-gray-900 group-open:text-emerald-700 transition-colors duration-300">
-                  Разрешена ли чистка на аппарате детям и беременным женщинам?
-                </span>
-                <svg
-                  className="w-5 h-5 text-[#4A5568] group-open:rotate-180 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div className="px-6 pb-4 text-gray-700 leading-relaxed">
-                Да, обработка на AIRFLOW допустима для детей (обычно с шестилетнего возраста) и женщин в период беременности. Оборудование безвредно, не провоцирует термического повреждения тканей и не оказывает общего влияния на организм. Для детского возраста применяются облегчённые режимы и менее агрессивный абразивный состав. У беременных нередко усиливается формирование зубных отложений и развивается воспалительная реакция в дёснах, поэтому деликатная аппаратная обработка способствует снижению вероятности осложнений и нормализации общего состояния ротовой полости.
-              </div>
-            </details>
+
 
             <details className="group bg-gray-50 rounded-[20px] shadow-md border border-gray-100">
               <summary className="cursor-pointer px-6 py-4 flex items-center justify-between text-left">
@@ -559,24 +533,7 @@ export default function AirflowProphylaxisMasterPage() {
               </div>
             </details>
 
-            <details className="group bg-gray-50 rounded-[20px] shadow-md border border-gray-100">
-              <summary className="cursor-pointer px-6 py-4 flex items-center justify-between text-left">
-                <span className="text-lg font-semibold text-gray-900 group-open:text-emerald-700 transition-colors duration-300">
-                  Зачем нужна гигиена молочных зубов, если они всё равно сменятся?
-                </span>
-                <svg
-                  className="w-5 h-5 text-[#4A5568] group-open:rotate-180 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </summary>
-              <div className="px-6 pb-4 text-gray-700 leading-relaxed">
-                Временные зубы играют существенную роль в становлении окклюзии, росте челюстных структур и формировании речевой функции у ребёнка. Их состояние непосредственно сказывается на состоянии зачатков постоянных зубных единиц. При пренебрежении уходом за временными зубами отложения и кариозные поражения способны спровоцировать раннее выпадение зубов, что нарушит физиологическое прорезывание постоянных зубных единиц. Помимо этого, инфекционный процесс из кариозно изменённых временных зубов может распространяться на прилегающие структуры и зачатки, провоцируя воспалительные реакции и осложнения. Систематическая аппаратная обработка зубов в детском возрасте способствует ликвидации отложений, предупреждению кариозных поражений и приучению ребёнка к правильному уходу. Внимание к временным зубам представляет собой вложение в здоровье постоянных зубных единиц в перспективе.
-              </div>
-            </details>
+
 
             <details className="group bg-gray-50 rounded-[20px] shadow-md border border-gray-100">
               <summary className="cursor-pointer px-6 py-4 flex items-center justify-between text-left">
@@ -653,7 +610,7 @@ export default function AirflowProphylaxisMasterPage() {
                 serviceType: "Профессиональная гигиена полости рта",
                 areaServed: "Альтамед Голицыно и Голицыно",
                 description:
-                  "Профессиональная гигиена полости рта по протоколу GBT с использованием швейцарского аппарата AIRFLOW® Prophylaxis Master. Безболезненная процедура для взрослых и детей в Альтамед Голицыно.",
+                  "Профессиональная гигиена полости рта по протоколу GBT с использованием швейцарского аппарата AIRFLOW® Prophylaxis Master. Безболезненная процедура для взрослых в Альтамед Голицыно.",
                 sameAs: [
                   "https://altamed-golitsino.ru",
                   "https://yandex.ru/maps/org/altamed_s/1919839667"

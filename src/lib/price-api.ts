@@ -58,6 +58,12 @@ function isCacheValid<T>(entry: CacheEntry<T> | null): entry is CacheEntry<T> {
   return Date.now() - entry.at < ttlMs;
 }
 
+const pediatricDentalPattern = /детск[а-яё]*[^.!?;]{0,40}(?:стомат|ортодонт)|стоматолог[а-яё-]*\s+детск|молочн[а-яё]*\s+(?:зуб|прикус)|(?:зуб[а-яё]*|прикус[а-яё]*)\s+молочн|временн[а-яё]*\s+зуб|зуб[а-яё]*\s+временн|сменн[а-яё]*\s+прикус/i;
+
+function isPediatricDentalEntry(...fields: unknown[]): boolean {
+  return fields.some(field => typeof field === 'string' && pediatricDentalPattern.test(field));
+}
+
 export function extractArray<T>(payload: unknown): T[] {
   if (Array.isArray(payload)) return payload as T[];
   if (payload && typeof payload === "object") {
@@ -76,6 +82,7 @@ export function normalizeServiceRow(raw: unknown): PriceServiceDisplay | null {
   if (!Number.isFinite(serviceId)) return null;
   const serviceName = String(r.serviceName ?? r.ServiceName ?? "").trim();
   if (!serviceName || /психиатр/i.test(serviceName)) return null;
+  if (isPediatricDentalEntry(serviceName, r.categoryName ?? r.CategoryName, r.categoryPath ?? r.CategoryPath)) return null;
 
   return {
     serviceId,
@@ -108,6 +115,7 @@ export function normalizeCategoryRow(raw: unknown): PriceCategoryDisplay | null 
   if (!Number.isFinite(categoryId)) return null;
   const categoryName = String(r.categoryName ?? r.CategoryName ?? "").trim();
   if (!categoryName || /психиатр/i.test(categoryName)) return null;
+  if (isPediatricDentalEntry(categoryName, r.categoryPath ?? r.CategoryPath)) return null;
 
   return {
     categoryId,
@@ -130,6 +138,7 @@ function normalizeTreeNode(raw: unknown): PriceTreeNode | null {
   if (!Number.isFinite(categoryId)) return null;
   const categoryName = String(r.categoryName ?? r.CategoryName ?? "").trim();
   if (!categoryName || /психиатр/i.test(categoryName)) return null;
+  if (isPediatricDentalEntry(categoryName, r.categoryPath ?? r.CategoryPath)) return null;
 
   const services: PriceTreeService[] = extractArray<unknown>(
     r.services ?? r.Services

@@ -76,7 +76,7 @@ export default function ConsultationPage() {
               <p>
                 Врач-стоматолог проводит тщательный осмотр полости рта, определяет состояние зубов и десен,
                 выявляет проблемы на ранних стадиях. У нас можно получить консультацию стоматолога-терапевта,
-                стоматолога-хирурга, ортопеда, ортодонта и детского стоматолога — все специалисты работают
+                стоматолога-хирурга, ортопеда, ортодонта — все специалисты работают
                 в одной клинике для удобства пациентов.
               </p>
               <p>
@@ -205,12 +205,7 @@ export default function ConsultationPage() {
                     </svg>
                     Стоматолог-терапевт
                   </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Детский стоматолог
-                  </li>
+
                   <li className="flex items-start">
                     <svg className="w-5 h-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -332,7 +327,7 @@ export default function ConsultationPage() {
               {[
                 {
                   title: "Опытные специалисты",
-                  text: "В клинике «Альтамед Голицыно» работают квалифицированные стоматологи с большим опытом работы. Стоматолог-терапевт, стоматолог-хирург, детский стоматолог, стоматолог-ортопед и ортодонт в Альтамед Голицыно.",
+                  text: "В клинике «Альтамед Голицыно» работают квалифицированные стоматологи с большим опытом работы. Стоматолог-терапевт, стоматолог-хирург, стоматолог-ортопед и ортодонт в Альтамед Голицыно.",
                   icon: "👨‍⚕️"
                 },
                 {
@@ -482,18 +477,13 @@ export default function ConsultationPage() {
                 <span className="text-lg font-semibold text-gray-900 group-open:text-emerald-700 transition-colors duration-300">
                   Можно ли записаться к стоматологу онлайн?
                 </span>
-                <svg
-                  className="w-5 h-5 text-[#4A5568] group-open:rotate-180 transition-transform duration-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
+                <svg className="w-5 h-5 text-[#4A5568] group-open:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
               <div className="px-6 pb-4 text-gray-700 leading-relaxed">
                 Да, запись к стоматологу в Альтамед Голицыно доступна онлайн через форму на сайте или по телефону.
-                Вы можете выбрать удобное время и специалиста (терапевт, хирург, ортопед, ортодонт, детский стоматолог).
+                Вы можете выбрать удобное время и специалиста (терапевт, хирург, ортопед, ортодонт).
               </div>
             </details>
             <details className="group bg-gray-50 rounded-[20px] shadow-md border border-gray-100">

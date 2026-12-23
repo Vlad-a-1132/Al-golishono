@@ -49,7 +49,7 @@ export default function PeriodonticsPage() {
                 Пародонтология в клинике «Альтамед Голицыно»
               </h1>
               <p className="text-lg md:text-xl mb-8 text-emerald-100">
-                Диагностика и лечение заболеваний десен у взрослых и детей в Альтамед Голицыно
+                Диагностика и лечение заболеваний десен у взрослых в Альтамед Голицыно
               </p>
             </div>
             <div className="relative">

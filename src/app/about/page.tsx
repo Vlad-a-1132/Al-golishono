@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { clinicWorkingHours } from '@/data/clinic-hours';
 
 function PatientInfoSection() {
   const [isRegulatoryOpen, setIsRegulatoryOpen] = useState(false);
@@ -947,24 +948,6 @@ function PatientInfoSection() {
                 </div>
               </div>
 
-              {/* Информированное добровольное согласие по детской стоматологии */}
-              <div className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                  <div className="flex-1">
-                    <div className="text-gray-700 font-medium mb-1">Информированное добровольное согласие по детской стоматологии</div>
-                  </div>
-                  <a 
-                    href="/images/documents/ids-detstvo-stomatologiya.doc" 
-                    target="_blank" 
-                    className="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-medium whitespace-nowrap text-sm"
-                  >
-                    Скачать файл
-                    <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
 
               {/* Информированное добровольное согласие по ортопедии (стоматология) */}
               <div className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
@@ -1517,7 +1500,7 @@ function PatientInfoSection() {
                       </a>.
                     </p>
                     <p className="text-gray-700">
-                      Наши операторы помогут вам выбрать специалиста и удобное время с <strong>Пн-Вс: 8.00 — 21.00</strong>.
+                      Наши операторы помогут вам выбрать специалиста и удобное время: <strong>{clinicWorkingHours}</strong>.
                     </p>
                   </div>
 

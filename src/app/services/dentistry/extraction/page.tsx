@@ -13,7 +13,6 @@ export default function ExtractionPage() {
       subtitle: "Удаление зубов",
       services: [
         { code: "", name: "Простое удаление", price: 0, isSubtitle: true },
-        { code: "", name: "Удаление временного зуба с физиологической подвижностью, 1 ед.", price: 1260 },
         { code: "", name: "Удаление зуба, 1 ед.", price: 2170 },
         { code: "", name: "Сложное удаление", price: 0, isSubtitle: true },
         { code: "", name: "Удаление зуба сложное, 1 ед.", price: 4830 },

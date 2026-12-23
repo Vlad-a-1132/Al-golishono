@@ -1,4 +1,5 @@
 import AppointmentForm from './AppointmentForm';
+import { clinicDays, clinicHours } from '@/data/clinic-hours';
 
 export const metadata = {
   title: 'Запись на прием к врачу онлайн - Медицинский центр Альтамед Голицыно',
@@ -74,8 +75,8 @@ export default function AppointmentsPage() {
               <h3 className="text-lg md:text-xl font-semibold text-gray-900 mb-3 md:mb-4">График работы</h3>
               <ul className="space-y-2 md:space-y-3 text-sm md:text-base text-gray-600">
                     <li className="flex flex-col md:flex-row md:justify-between gap-1 md:gap-0">
-                      <span>Пн-Вс:</span>
-                      <span className="font-semibold text-emerald-700">8.00 - 21.00</span>
+                      <span>{clinicDays}:</span>
+                      <span className="font-semibold text-emerald-700">{clinicHours}</span>
                     </li>
               </ul>
             </div>
@@ -136,4 +137,4 @@ export default function AppointmentsPage() {
       </section>
     </div>
   );
-} 
+}

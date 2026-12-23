@@ -19,7 +19,7 @@ export default function DentistryPage() {
   const [activeCategory, setActiveCategory] = useState(0);
 
   // Стоматологические услуги для блока "Основные услуги стоматологических клиник"
-  const dentistryServices = ['implantation', 'caries-treatment', 'dentistry-consultation', 'dentistry-pediatric', 'dentistry-surgery', 'dentistry-prosthodontist', 'dentistry-orthodontist', 'periodontics', 'dentistry-hygiene', 'airflow-prophylaxis-master', 'dentistry-extraction', 'dentistry-emergency', 'dentistry-plastic', 'dentistry-aesthetic', 'dentistry-prosthetics', 'dentistry-cadcam', 'dentistry-constructions', 'dentistry-deposits', 'dentistry-braces', 'dentistry-removable-appliances', 'dentistry-fixed-appliances', 'dentistry-orthodontic-maintenance', 'dentistry-strengthening'];
+  const dentistryServices = ['implantation', 'caries-treatment', 'dentistry-consultation', 'dentistry-surgery', 'dentistry-prosthodontist', 'dentistry-orthodontist', 'periodontics', 'dentistry-hygiene', 'airflow-prophylaxis-master', 'dentistry-extraction', 'dentistry-emergency', 'dentistry-plastic', 'dentistry-aesthetic', 'dentistry-prosthetics', 'dentistry-cadcam', 'dentistry-constructions', 'dentistry-deposits', 'dentistry-braces', 'dentistry-removable-appliances', 'dentistry-fixed-appliances', 'dentistry-orthodontic-maintenance', 'dentistry-strengthening'];
 
   const medicalServices: Service[] = [
     {
@@ -36,11 +36,6 @@ export default function DentistryPage() {
       id: 'dentistry-consultation',
       title: 'Консультация стоматолога',
       description: 'Прием и консультация врача-стоматолога в Альтамед Голицыно',
-    },
-    {
-      id: 'dentistry-pediatric',
-      title: 'Детский стоматолог',
-      description: 'Лечение зубов у детей в Альтамед Голицыно',
     },
     {
       id: 'dentistry-surgery',
@@ -148,7 +143,7 @@ export default function DentistryPage() {
     {
       id: "diagnostics",
       title: "Диагностика и консультации",
-      subtitle: "Приемы и осмотры всех врачей (терапевт, хирург, ортопед, ортодонт, детский), прицельный снимок зуба и радиовизиография"
+      subtitle: "Приемы и осмотры всех врачей (терапевт, хирург, ортопед, ортодонт), прицельный снимок зуба и радиовизиография"
     },
     {
       id: "anesthesia",
@@ -188,12 +183,7 @@ export default function DentistryPage() {
     {
       id: "orthodontics",
       title: "Ортодонтия (Исправление прикуса)",
-      subtitle: "Брекет-системы: Металлические, Керамические, Сапфировые; Элайнеры (каппы для выравнивания); Съемные аппараты (для детей и взрослых); Ретейнеры (для закрепления результата)"
-    },
-    {
-      id: "pediatric",
-      title: "Детская стоматология",
-      subtitle: "Прием и адаптация ребенка, Лечение кариеса молочных зубов, Лечение пульпита молочных зубов, Профилактика (герметизация, фторирование), Удаление молочных зубов, Профессиональная гигиена для детей"
+      subtitle: "Брекет-системы: Металлические, Керамические, Сапфировые; Элайнеры (каппы для выравнивания); Съемные аппараты (для взрослых); Ретейнеры (для закрепления результата)"
     },
     {
       id: "periodontics",
@@ -434,7 +424,6 @@ export default function DentistryPage() {
             { code: "", name: "Удаление зуба мудрости простое", price: 4000 },
             { code: "", name: "Удаление зуба мудрости сложное", price: 6000 },
             { code: "", name: "Удаление зуба мудрости ретинированного", price: 10000 },
-            { code: "А16.07.001.501", name: "Удаление временного зуба с физиологической подвижностью, 1 ед.", price: 1200 },
             { code: "", name: "Иссечение капюшона", price: 2500 }
           ]
         },
@@ -616,7 +605,6 @@ export default function DentistryPage() {
             { code: "А16.07.003.500", name: "Восстановление зуба вкладками, виниром, полукоронкой. Культевая вкладка,литая 1 единица", price: 5920 },
             { code: "А16.07.003.501", name: "Восстановление зуба вкладками, виниром, полукоронкой. Культевая вкладка разборная,литая 1 единица", price: 8340 },
             { code: "А16.07.003.502", name: "Восстановление зуба вкладками, виниром, полукоронкой. Вкладка с аттачменом, литая,1 единица", price: 10750 },
-            { code: "А16.07.004.515", name: "Восстановление зуба коронкой. Восстановление коронковой части молочного зуба металло-композитной коронкой, 1ед.", price: 6890 },
             { code: "", name: "Композитная вкладка", price: 7000 }
           ]
         },
@@ -716,72 +704,6 @@ export default function DentistryPage() {
       ]
     },
     {
-      title: "Детская стоматология",
-      subcategories: [
-        {
-          subtitle: "Приемы врача-стоматолога детского",
-          services: [
-            { code: "", name: "Консультация детского стоматолога", price: 800 },
-            { code: "В01.064.003.500", name: "Прием (осмотр, консультация) врача-стоматолога детского первичный сзаполнением документации и составление плана лечения, 1 ед.", price: 1600 },
-            { code: "В04.064.002.500", name: "Профилактический прием (осмотр, консультация) врача-стоматолога детского с оформлением справки в ДДУ, школу и т.п., 1 ед.", price: 750 },
-            { code: "В01.064.003.501", name: "Прием (осмотр, консультация) врача-стоматолога детского первичный. Консультация по подготовке трудно-контактного ребенка к лечению, 1 ед.", price: 2300 }
-          ]
-        },
-        {
-          subtitle: "Лечение кариеса молочного зуба",
-          services: [
-            { code: "", name: "Лечение кариеса молочного зуба", price: 3000 },
-            { code: "А16.07.002.009", name: "Наложение временной пломбы, 1 ед.", price: 550 },
-            { code: "А16.07.002.512", name: "Восстановление молочного зуба пломбой светового отверждения /менее 1/3 временного зуба/ 1 ед.", price: 3200 },
-            { code: "А16.07.002.513", name: "Восстановление молочного зуба пломбой светового отверждения, /от 1/3 до 1/2 временного зуба/1 ед.", price: 3800 },
-            { code: "А1607.002.514", name: "Восстановление пломбой светового отверждения  более 1/2зуба/ед.", price: 4700 },
-            { code: "А16.07.002.515", name: "Восстановление зуба пломбой, эстетическая реставрация, 1 ед.", price: 6900 }
-          ]
-        },
-        {
-          subtitle: "Лечение пульпита молочного зуба",
-          services: [
-            { code: "", name: "Лечение пульпита молочного зуба", price: 5000 },
-            { code: "А11.07.027", name: "Наложение девитализирующей пасты, 1 ед.", price: 1600 },
-            { code: "А16.07.030", name: "Инструментальная и медикаментозная обработка корневого канала, 1 посещение", price: 550 },
-            { code: "А16.07.008", name: "Пломбирование корневого канала зуба, 1 ед.", price: 1300 },
-            { code: "А16.07.009", name: "Пульпотомия /АМПУТАЦИЯ КОРОНКОВОЙ ПУЛЬПЫ", price: 1600 },
-            { code: "А16.07.002.516", name: "Восстановление зуба пломбой. Восстановление коронковой части молочного зуба с использованием композитного материала при лечении осложненного кариеса, 1 ед.", price: 4100 },
-            { code: "А16.07.002.517", name: "Восстановление зуба пломбой. Восстановление молочного зуба металлической коронкой, 1 ед.", price: 4300 }
-          ]
-        },
-        {
-          subtitle: "Профилактика заболеваний полости рта",
-          services: [
-            { code: "", name: "Герметизация фиссур", price: 1500 },
-            { code: "А16.07.057.508", name: "Запечатывание фиссуры зуба герметиком. Герметизация фиссур, 1 ед.", price: 2300 },
-            { code: "А16.07.057.507", name: "Запечатывание фиссуры зуба герметиком. Герметизация фиссур неинвазивная, 1 ед.", price: 1600 },
-            { code: "", name: "Фторирование молочных зубов", price: 1000 },
-            { code: "А11.07.012.501", name: "Глубокое фторирование эмали зуба. Покрытие всех зубов фторлаком, 1 ед.", price: 1900 },
-            { code: "А11.07.012.502", name: "Глубокое фторирование эмали зуба. Покрытие всех зубов фторгелем, 1 ед.", price: 1000 },
-            { code: "А11.07.012.503", name: "Глубокое фторирование эмали зуба. Применение эмалевого ликвида, 1 ед.", price: 350 },
-            { code: "А11.07.024.501", name: "Местное применение реминерализующих препаратов в области всех зубов", price: 2500 },
-            { code: "", name: "Серебрение зубов", price: 800 },
-            { code: "", name: "Профессиональная гигиена для детей", price: 2500 },
-            { code: "А16.07.051.500", name: "Профессиональная гигиена полости рта и зубов. Профессиональная чистка зубов в молочном прикусе (мягкие светлые отложения), 1 ед.", price: 2600 },
-            { code: "А16.07.051.501", name: "Профессиональная гигиена полости рта и зубов. Профессиональная чистка зубов в сменном прикусе (мягкие светлые отложения), 1 ед.", price: 3300 },
-            { code: "А16.07.051.502", name: "Профессиональная гигиена полости рта и зубов. Профессиональная чистка зубов в молочном прикусе (плотные темные отложения), 1 ед.", price: 4600 },
-            { code: "А16.07.051.503", name: "Профессиональная гигиена полости рта и зубов. Профессиональная чистка зубов в сменном прикусе (плотные темные отложения), 1 ед.", price: 5900 },
-            { code: "А14.07.003", name: "Гигиена полости рта и зубов, 1 ед.", price: 450 }
-          ]
-        },
-        {
-          subtitle: "Удаление молочных зубов",
-          services: [
-            { code: "", name: "Удаление молочного зуба", price: 2000 },
-            { code: "А16.07.001.501", name: "Удаление временного зуба с физиологической подвижностью, 1 ед.", price: 1300 },
-            { code: "А16.07.001.001", name: "Удаление временного зуба, 1 ед.", price: 2600 },
-            { code: "А16.07.001.502", name: "Удаление временного зуба сложное, 1 ед.", price: 3400 }
-          ]
-        }
-      ]
-    },
-    {
       title: "Пародонтология",
       subcategories: [
         {
@@ -836,7 +758,7 @@ export default function DentistryPage() {
       "@context": "https://schema.org",
       "@type": "MedicalBusiness",
       "name": "Стоматология Альтамед Голицыно",
-      "description": "Профессиональная стоматология в Альтамед Голицыно. Лечение кариеса, имплантация зубов, протезирование, отбеливание, детская стоматология. Современное оборудование, опытные врачи.",
+      "description": "Профессиональная стоматология в Альтамед Голицыно. Лечение кариеса, имплантация зубов, протезирование, отбеливание. Современное оборудование, опытные врачи.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Голицыно",
@@ -852,7 +774,6 @@ export default function DentistryPage() {
         "Хирургическая стоматология",
         "Ортопедическая стоматология",
         "Ортодонтия",
-        "Детская стоматология",
         "Пародонтология",
         "Имплантация зубов"
       ],
@@ -887,7 +808,7 @@ export default function DentistryPage() {
               Стоматология в Голицыно — профессиональное лечение зубов в клинике «Альтамед Голицыно»
             </h1>
             <p className="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto mb-6">
-              Современная стоматология в Альтамед Голицыно с полным спектром услуг: лечение кариеса, имплантация зубов, протезирование, ортодонтия, детская стоматология, пародонтология. Опытные врачи, современное оборудование, доступные цены.
+              Современная стоматология в Альтамед Голицыно с полным спектром услуг: лечение кариеса, имплантация зубов, протезирование, ортодонтия, пародонтология. Опытные врачи, современное оборудование, доступные цены.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm md:text-base">
               <span className="bg-white px-4 py-2 rounded-full shadow-md">✓ Лечение без боли</span>
@@ -907,9 +828,9 @@ export default function DentistryPage() {
               Стоматологические услуги в Альтамед Голицыно — полный спектр услуг для здоровья зубов
             </h2>
             <p className="text-gray-700 mb-6 text-lg leading-relaxed">
-              Клиника «Альтамед Голицыно» предлагает широкий спектр стоматологических услуг для взрослых и детей. 
+              Клиника «Альтамед Голицыно» предлагает широкий спектр стоматологических услуг для взрослых.
               Наша стоматология в Альтамед Голицыно оснащена современным оборудованием и использует передовые методы лечения. 
-              Мы специализируемся на терапевтической стоматологии, хирургии, протезировании, имплантации, ортодонтии и детской стоматологии.
+              Мы специализируемся на терапевтической стоматологии, хирургии, протезировании, имплантации, ортодонтии.
             </p>
             <p className="text-gray-700 mb-6 text-lg leading-relaxed">
               В стоматологии Альтамед Голицыно мы применяем безболезненные методы лечения с использованием современной анестезии. 
@@ -1372,26 +1293,6 @@ export default function DentistryPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
             </Link>
-              ) : service.id === 'dentistry-pediatric' ? (
-            <Link 
-                  key={service.id}
-                  href="/services/dentistry/pediatric-dentistry"
-                  className="bg-[#F6F8F7] rounded-[20px] hover:shadow-lg border border-gray-200 transition-all duration-300 cursor-pointer group flex items-center justify-between h-[80px] md:h-[100px] w-full max-w-[296.5px] p-0 overflow-hidden"
-                >
-                  <img
-                    src="/images/dentisrty/task_01kb590e4demkax3am17hree6h_1764335184_img_0.webp"
-                    alt="Детский стоматолог"
-                    className="w-10 md:w-20 h-full object-cover rounded-l-[20px]"
-                  />
-                  <div className="flex-1 px-2 md:px-4">
-                    <h3 className="text-xs md:text-sm font-medium text-gray-900 group-hover:text-emerald-700 transition-colors duration-300">
-                      {service.title}
-                    </h3>
-              </div>
-                  <svg className="w-4 h-4 md:w-5 md:h-5 text-gray-400 group-hover:text-white group-hover:bg-emerald-500 rounded-full p-1 transition-all duration-300 flex-shrink-0 mr-2 md:mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
               ) : null
             ))}
           </div>
@@ -1714,10 +1615,6 @@ export default function DentistryPage() {
                   a: "При правильном уходе и соблюдении рекомендаций врача дентальные имплантаты могут служить всю жизнь. Их долговечность значительно выше, чем у мостовидных протезов или съемных конструкций."
                 },
                 {
-                  q: "Можно ли лечить зубы детям без наркоза?",
-                  a: "В большинстве случаев для детской стоматологии достаточно местной анестезии. Наркоз применяется только при сложных случаях, для гиперактивных детей или при большом объеме работы. Мы используем безопасные препараты для детей."
-                },
-                {
                   q: "Как долго служит коронка на зуб?",
                   a: "Срок службы коронки зависит от материала и качества изготовления. Металлокерамические коронки служат 10-15 лет, циркониевые - 15-20 лет и более. При правильном уходе коронка может прослужить дольше."
                 },
@@ -1794,21 +1691,13 @@ export default function DentistryPage() {
             <div className="bg-gradient-to-br from-emerald-50 to-blue-50 rounded-lg p-6">
               <h3 className="text-xl font-semibold text-gray-800 mb-3">Ортодонтия</h3>
               <p className="text-gray-700 mb-4">
-                Исправление прикуса в Альтамед Голицыно с помощью брекет-систем и элайнеров. Лечение для детей и взрослых, современные методы ортодонтии.
+                Исправление прикуса в Альтамед Голицыно с помощью брекет-систем и элайнеров. Лечение для взрослых, современные методы ортодонтии.
               </p>
               <Link href="/services/dentistry/orthodontics" className="text-emerald-600 font-semibold hover:text-emerald-700">
                 Подробнее →
               </Link>
             </div>
-            <div className="bg-gradient-to-br from-emerald-50 to-blue-50 rounded-lg p-6">
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Детская стоматология</h3>
-              <p className="text-gray-700 mb-4">
-                Лечение зубов у детей в Альтамед Голицыно. Безболезненное лечение, адаптация, профилактика. Доброжелательный подход к маленьким пациентам.
-              </p>
-              <Link href="/services/dentistry/pediatric-dentistry" className="text-emerald-600 font-semibold hover:text-emerald-700">
-                Подробнее →
-              </Link>
-            </div>
+
           </div>
         </div>
       </section>

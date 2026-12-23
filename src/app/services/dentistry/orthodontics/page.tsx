@@ -48,7 +48,6 @@ export default function OrthodonticsPage() {
       services: [
         { code: "", name: "Ортодонтическая коррекция съемным ортодонтическим аппаратом. Лечение элайнерами простого случая, 2 челюсти", price: 289840 },
         { code: "", name: "Ортодонтическая коррекция съемным ортодонтическим аппаратом. Лечение элайнерами сложного случая, 2 челюсти", price: 370220 },
-        { code: "", name: "Ортодонтическая коррекция удерживателем. Фиксация удерживателя пространства после раннего удаления молочного зуба, 1 зуб", price: 6740 },
         { code: "", name: "Ортодонтическая коррекция съемными ортодонтическим аппаратом. Лечение элайнером сложного случая, 1 челюсть", price: 229490 },
         { code: "", name: "Ортодонтическая коррекция съемным ортодонтическим аппаратом. Лечение элайнерами  простого случая, 1 челюсть", price: 184100 }
       ]
@@ -438,33 +437,8 @@ export default function OrthodonticsPage() {
             <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center">
               В каком возрасте лучше начинать ортодонтическое лечение в Альтамед Голицыно
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-gradient-to-br from-pink-50 to-purple-50 rounded-lg p-6">
-                <h3 className="text-xl font-semibold text-gray-800 mb-4">Детская ортодонтия в Альтамед Голицыно</h3>
-                <p className="text-gray-700 mb-4">
-                  Первая консультация ортодонта в клинике «Альтамед Голицыно» Альтамед Голицыно рекомендуется в возрасте 6-7 лет, когда начинается смена молочных зубов на постоянные. Раннее ортодонтическое лечение в стоматологии Альтамед Голицыно может предотвратить развитие серьезных нарушений прикуса и сократить длительность лечения в будущем.
-                </p>
-                <ul className="space-y-2 text-gray-700">
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-pink-600 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Исправление вредных привычек (сосание пальца, ротовое дыхание)
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-pink-600 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Коррекция уздечек языка и губ
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-pink-600 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Использование съемных аппаратов для коррекции прикуса
-                  </li>
-                </ul>
-              </div>
+            <div className="grid grid-cols-1 gap-6">
+
               <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-6">
                 <h3 className="text-xl font-semibold text-gray-800 mb-4">Ортодонтия для взрослых в Альтамед Голицыно</h3>
                 <p className="text-gray-700 mb-4">

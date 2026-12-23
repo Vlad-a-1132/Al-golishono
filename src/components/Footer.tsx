@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { clinicWorkingHours } from '@/data/clinic-hours'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -108,7 +109,7 @@ export default function Footer() {
                 <svg className="h-5 w-5 text-[#13AB7B] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span className="text-gray-300 text-sm">Пн-Вс: 8.00 - 21.00</span>
+                <span className="text-gray-300 text-sm">{clinicWorkingHours}</span>
               </li>
               <li className="flex items-start space-x-2">
                 <svg className="h-5 w-5 text-[#13AB7B] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -128,4 +129,4 @@ export default function Footer() {
       </div>
     </footer>
   )
-} 
+}

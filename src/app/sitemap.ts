@@ -107,7 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services/dentistry/implantation',
     '/services/dentistry/prosthodontics',
     '/services/dentistry/orthodontics',
-    '/services/dentistry/pediatric-dentistry',
     '/services/dentistry/therapeutic',
     '/services/dentistry/surgery',
     '/services/dentistry/general-diagnostics',
