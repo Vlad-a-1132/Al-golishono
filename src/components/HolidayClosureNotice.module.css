@@ -1,0 +1,195 @@
+.section {
+  width: 100%;
+  max-width: 80rem;
+  margin: 8px auto 28px;
+  padding: 0 32px;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 18px 24px;
+  border: 1px solid #e3d7c6;
+  border-left: 4px solid #a1444b;
+  border-radius: 20px;
+  background: #fffdf8;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  color: #a1444b;
+  background: #f6efdf;
+  border: 1px solid #e3d7c6;
+  border-radius: 16px;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #8d343d;
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: #154d43;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.notice .title::after {
+  display: none;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: #626660;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dates {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(4, 88px);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.date {
+  padding: 9px 4px 7px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e8dfd5;
+  border-top: 3px solid #a1444b;
+  border-radius: 8px;
+}
+
+.date time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.day {
+  color: #963c46;
+  font-size: 29px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.month {
+  margin-top: 4px;
+  color: #413f3c;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.status {
+  display: block;
+  margin-top: 3px;
+  color: #8a6164;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+:global(html.accessibility-mode) .notice {
+  flex-direction: column;
+  align-items: stretch;
+  background: #fff;
+  border-color: #000;
+}
+
+:global(html.accessibility-mode) .dates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:global(html.accessibility-mode) .month,
+:global(html.accessibility-mode) .status {
+  color: #000;
+  font-size: 1rem;
+  white-space: normal;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding: 0 24px;
+  }
+
+  .notice {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .dates {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .section {
+    margin: 8px auto 24px;
+    padding: 0 16px;
+  }
+
+  .notice {
+    padding: 18px 16px;
+    gap: 16px;
+  }
+
+  .message {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .month {
+    font-size: 11px;
+  }
+}

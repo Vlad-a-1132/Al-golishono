@@ -11,6 +11,7 @@ import ClinicLocationMap from '@/components/ClinicLocationMap';
 import HomePromotionsSlider from '@/components/HomePromotionsSlider';
 import HomeDoctorReviews from '@/components/HomeDoctorReviews';
 import Snowfall from '@/components/Snowfall';
+import HolidayClosureNotice from '@/components/HolidayClosureNotice';
 import { analysisDiscounts, biomaterialFeeNote, promotionExpiry, updatedPromotions } from '@/data/updated-promotions';
 
 interface Schedule {
@@ -512,6 +513,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HolidayClosureNotice />
 
       {/* Что Вас интересует с картой */}
       <section className="pt-0 pb-4">
